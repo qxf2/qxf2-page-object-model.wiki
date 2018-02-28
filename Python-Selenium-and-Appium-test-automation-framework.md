@@ -8,7 +8,7 @@
     2. [**Usage Example**](#usage-example)
        * [**How to define the page objects**](#how-to-define-the-page-objects)
        * [**How to write your first test**](#how-to-write-your-first-test)
-       * [**How to write xpaths**](#how-to-write-xpaths)
+       * [**How to locate elements**](#how-to-locate-elements)
 * [**Execution**](#execution)    
     1. [**How to run tests using pytest**](#how-to-run-tests-using-pytest)
 * [**Integration with Testrail**](#integration-with-testrail)
@@ -217,10 +217,8 @@ We used xpaths selector for locating the web elements and store the locator info
 form_object.py 
 
 import conf.locators_conf as locators
-
 class Form_Object:
     "Page object for the Form"
- 
     #locators
     name_field = locators.name_field
     email_field = locators.email_field
@@ -232,7 +230,8 @@ For understanding xpath structure and writing xpath locators, refer to our blog 
 
 ## **How to run tests using pytest**
 
-### COMMANDS FOR RUNNING TESTS
+Commands for running tests:
+
 a) py.test [options]
 
 <pre lang='python'>
@@ -267,12 +266,17 @@ To run your automated tests using [Browserstack](https://www.browserstack.com/),
 
 We configured pytest to run our tests on Browserstack. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to pytest. You can follow the step by step guide and the detailed code samples given in our post [How to configure pytest to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring pytest to work with Browerstack.
 
-For Eg:- You can run this test on a different browser (say Chrome 50) by using the command. Setting the flag '-M'--> Y will run tests on Browserstack
+For Eg:- We use command line option '-M' run tests on Browserstack. For Example, if you want can run this test on a different browser (say Chrome 50) simply setting the flag '-M'--> Y will run the tests in Browserstack.
+
 <pre lang='python'>
 py.test -B chrome -V 50 -M Y
 </pre>
 
   ## **Saucelabs**
+
+The driver factory in our framework is configured to use remote driver based on command line options. Python’s OptionParser module can be used for parsing command-line options. We use option '-S' for Sauce Labs 
+<pre lang="python">
+pytest -S -k test_name</pre>
 
 # **Integration with CI**
 
