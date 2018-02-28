@@ -18,13 +18,11 @@
 * [**Integration with CI**](#integration-with-ci)
     1. [**Jenkins**](#jenkins)
     2. [**CircleCI**](#circleci)  
-* **Utilities**
-    1. Slack integration
-    2. Wrapit (screenshot and exception handler)
-    3. SSH
-    4. Gmail utility
-
-
+* [**Utilities**](#utilities)
+    1. [**Slack Integration**](#slack-integration)
+    2. [**Wrapit - Screenshot and Exception handler**]
+    3. [**SSH**](#ssh)
+    4. [**Gmail**](#gmail)
 
 ***
 #  **Introduction**
@@ -272,7 +270,7 @@ py.test -B chrome -V 50 -M Y
 ## **Saucelabs**
 The driver factory in our framework is configured to use remote driver based on command line options. Python’s OptionParser module is used for parsing command-line options. We use option '-S' to run tests in Sauce Labs 
 <pre lang="python">
-pytest -S -k test_name</pre>
+py.test -S -k test_name</pre>
 
 For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
 ***
