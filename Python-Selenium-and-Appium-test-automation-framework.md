@@ -273,8 +273,7 @@ py.test -B chrome -V 50 -M Y
 </pre>
 
   ## **Saucelabs**
-
-The driver factory in our framework is configured to use remote driver based on command line options. Python’s OptionParser module can be used for parsing command-line options. We use option '-S' for Sauce Labs 
+The driver factory in our framework is configured to use remote driver based on command line options. Python’s OptionParser module is used for parsing command-line options. We use option '-S' to run tests in Sauce Labs 
 <pre lang="python">
 pytest -S -k test_name</pre>
 
