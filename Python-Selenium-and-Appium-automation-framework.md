@@ -15,9 +15,9 @@
     1. [**Jenkins**](#jenkins)
     2. [**CircleCI**](#circleci)  
 * [**Integration with Testrail**](#integration-with-testrail)
-* **Integration with Cloud**
-    1. Browserstack
-    2. Saucelabs
+* [**Integration with Cloud**](#integration-with-cloud)
+    1. [**Browserstack**](#browserstack)
+    2. [**Saucelabs**](#saucelabs)
 * **Utilities**
     1. Slack integration
     2. Wrapit (screenshot and exception handler)
@@ -258,4 +258,8 @@ Our framework is configured to report the automation test results to TestRail. I
 * Test run id
 * Test case id
 
-We have implemented the 'report_to_testrail' method which when called from the test script with test case id and the test run id parameters will records results in TestRail. You can refer to [TestRail – Get your tests organized](https://qxf2.com/blog/testrail-get-your-tests-organized/) and [Reporting automation results to TestRail using Python] (https://qxf2.com/blog/reporting-to-testrail-using-python/) for more details.
+We have implemented the 'report_to_testrail' method which when called from the test script with test case id and the test run id parameters will records results in TestRail. You can refer to [TestRail – Get your tests organized](https://qxf2.com/blog/testrail-get-your-tests-organized/) and [Reporting automation results to TestRail using Python](https://qxf2.com/blog/reporting-to-testrail-using-python/) for more details.
+
+# **Integration with Cloud**
+  ## **Browserstack**
+  ## **Saucelabs**
