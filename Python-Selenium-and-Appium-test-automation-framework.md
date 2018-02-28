@@ -11,18 +11,19 @@
        * [**How to write xpaths**](#how-to-write-xpaths)
 * [**Execution**](#execution)    
     1. [**How to run tests using pytest**](#how-to-run-tests-using-pytest)
-* [**Integration with CI**](#integration-with-ci)
-    1. [**Jenkins**](#jenkins)
-    2. [**CircleCI**](#circleci)  
 * [**Integration with Testrail**](#integration-with-testrail)
 * [**Integration with Cloud**](#integration-with-cloud)
     1. [**Browserstack**](#browserstack)
     2. [**Saucelabs**](#saucelabs)
+* [**Integration with CI**](#integration-with-ci)
+    1. [**Jenkins**](#jenkins)
+    2. [**CircleCI**](#circleci)  
 * **Utilities**
     1. Slack integration
     2. Wrapit (screenshot and exception handler)
     3. SSH
     4. Gmail utility
+
 
 
 ***
@@ -33,7 +34,6 @@ This document provides step by step guide on components of our automation framew
 
 ## Overview
 A Pythonic GUI and API test automation framework to write Selenium, Appium and API tests in Python using the Page Object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, Email, TestRail, pytest, Browserstack, Saucelabs etc., and helps you get started with QA automation of mobile(Android and iOS) and web applications quickly. Since it is implemented in one of the popular model known as Page object model, it allows writing robust automation scripts that are maintainable. This repository is developed and maintained by Qxf2 Services (https://qxf2.com). 
-
 
 ***
 # **Installation**
@@ -87,8 +87,6 @@ Project Root
    |_ utils: All utility modules (email_util,TestRail, ssh_util, BrowserStack, Base Logger, post_test_reports_to_slack) are kept in this folder
 </pre>
 
-***
-
 a) **conf** -  All the configurations and credential files are maintained in the .conf file. Each parameter in the conf file is stored as key/value pair. In our framework, we are using conf files for fetching these data and locator values. For example, the details like name, email, phone, and gender are stored in a conf file as shown below.
 
 <pre lang='python'>
@@ -121,7 +119,7 @@ d) **tests** - This folder consists of sample test scripts to validate the workf
 # **Quick Start Guide**
 
 ##  **Sample Application**
-The sample application for this guide is a simple webpage having most common HTML elements that you will interact with on a webpage. The two web pages are:
+The sample application for this guide is a simple webpage having some common HTML elements that you will interact with on a webpage. The two web pages are:
 <ul>
  	<li><a href="https://qxf2.com/selenium-tutorial-main">selenium-tutorial-main</a></li>
  	<li><a href="https://qxf2.com/selenium-tutorial-redirect">selenium-tutorial-redirect</a></li>
@@ -144,11 +142,11 @@ We are going to explain about page objects with a very simple test case. You can
 * Fill the example form
 * Click on Click me! button
 
-Our sample tests(test_example_form.py) would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Each page of the application to be tested is treated like an object which has the variables (xpaths) and methods (actions that can be performed on that particular page). 
+Our sample tests(test_example_form.py) would fill the example form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Each page of the application to be tested is treated like an object which has the variables (xpaths) and methods (actions that can be performed on that particular page). 
 
 ### **How to define the page objects**
 
-The selenium-tutorial-main web page consists of a header, footer, form and table objects. The header and footer objects are common across both the pages. The form and table objects are specific to the webpage.
+The selenium-tutorial-main web page consists of a header, footer, form and table objects. The header and footer objects are common across both the pages. The form and table objects are specific to the webpage. 
 
 We have created Page objects for the following:
 
@@ -156,13 +154,14 @@ We have created Page objects for the following:
 
 * footer_object.py models the footer objects like menu and copyrights as Page objects.
 
-* form_object.py models the form on the selenium-tutorial-main page as Page objects. The form consists of some input fields, a drop-down, a checkbox and a button. This script has all the action methods like set_name(), set_phone()etc., which sets the corresponding values in the form fetch from the locators using xpath. 
+* form_object.py models the form on the selenium-tutorial-main page as Page objects. The form consists of some input fields, a drop-down, a checkbox and a button. This script has all the action methods like set_name(), set_phone()etc., which sets the corresponding values in the form fetched from the locators using xpath. In this example, we will be only referring to this Page Object.
 
 * The tutorial_main_page.py class models the selenium-tutorial-main page. Since the page consists of a header, footer, form and table objects, we do an import of all the Page objects.
 <pre lang='python'>
 from header_object import Header_Object
 from footer_object import Footer_Object
 from form_object import Form_Object
+from table_object import Table_Object
 </pre>
 
 * The tutorial_redirect_page.py models the Page Object for the selenium-tutorial-redirect page.
@@ -170,6 +169,7 @@ from form_object import Form_Object
 ***
 
 ### **How to write your first test**
+Here is the sample test script for setting the name in the Name field of the form.
 
 <pre lang ='python'>
 
@@ -204,17 +204,27 @@ def test_example_form(base_url,browser,browser_version,os_version,os_name,remote
         test_obj.log_result(result_flag,
                             positive="Name was successfully set to: %s\n"%name,
                             negative="Failed to set name: %s \nOn url: %s\n"%(name,test_obj.get_current_url()))
-        test_obj.write('Script duration: %d seconds\n'%(int(time.time()-start_time))) 
-        #Update TestRail
-        case_id = testrail_file.test_example_form_name
-        test_obj.report_to_testrail(case_id,test_run_id,result_flag)
-    except Exception,e:
+     except Exception,e:
         print "Exception when trying to run test:%s"%__file__
         print "Python says:%s"%str(e)
     assert expected_pass == actual_pass
 </pre>
 
-## **How to write xpaths**
+## **How to locate elements**
+
+We used xpaths selector for locating the web elements and store the locator information in the locators_conf.py file. In the Page Object form_object.py, we are fetching the locators and setting the corresponding values in the set_name() method.
+<pre lang='python'>
+form_object.py 
+
+import conf.locators_conf as locators
+
+class Form_Object:
+    "Page object for the Form"
+ 
+    #locators
+    name_field = locators.name_field
+    email_field = locators.email_field
+</pre>
 
 For understanding xpath structure and writing xpath locators, refer to our blog [Getting started with xpaths](https://qxf2.com/blog/getting-started-with-xpaths/)
 
@@ -222,8 +232,9 @@ For understanding xpath structure and writing xpath locators, refer to our blog 
 
 ## **How to run tests using pytest**
 
-COMMANDS FOR RUNNING TESTS
-a)py.test [options]
+### COMMANDS FOR RUNNING TESTS
+a) py.test [options]
+
 <pre lang='python'>
 -s	used to display the output on the screen			E.g: py.test -s (This will run all the tests in the directory and subdirectories)
 -U  	used to run against specific URL				E.g: py.test -U http://YOUR_localhost_URL (This will run against your local instance)
@@ -234,12 +245,34 @@ a)py.test [options]
 -k      used to run tests which match the given substring expresion 	E.g: py.test -k table  (This will trigger test_example_table.py test)
 -I	used to post pytest reports on the Slack channel		E.g: py.test -I Y -v > log/pytest_report.log
 -n 	used to run tests in parallel					E.g: py.test -n 3 -v (This will run three tests in parallel)
-b)python tests/test_example_form.py (can also be used to run standalone test)
-
-c)python tests/test_example_form.py -B Chrome (to run against chrome)
-
-d)python tests/test_api_example.py (make sure to run sample cars-api available at qxf2/cars-api repository before api test run)
 </pre>
+
+b) python tests/test_example_form.py (can also be used to run standalone test)
+
+c) python tests/test_example_form.py -B Chrome (to run against chrome)
+
+d) python tests/test_api_example.py (make sure to run sample cars-api available at qxf2/cars-api repository before api test run)
+
+# **Integration with Testrail**
+
+Our framework is configured to report the automation test results to TestRail. It needs to know two things to go and update a test case result:
+* Test run id
+* Test case id
+
+We have implemented the 'report_to_testrail' method which when called from the test script with test case id and the test run id parameters will records results in TestRail. You can refer to [TestRail – Get your tests organized](https://qxf2.com/blog/testrail-get-your-tests-organized/) and [Reporting automation results to TestRail using Python](https://qxf2.com/blog/reporting-to-testrail-using-python/) for more details.
+
+# **Integration with Cloud**
+  ## **Browserstack** 
+To run your automated tests using [Browserstack](https://www.browserstack.com/), you must provide a valid username and access key. This can be done either by using a .browserstack configuration file in the working directory or your home directory or by setting the BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY environment variables. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to Browserstack.
+
+We configured pytest to run our tests on Browserstack. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to pytest. You can follow the step by step guide and the detailed code samples given in our post [How to configure pytest to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring pytest to work with Browerstack.
+
+For Eg:- You can run this test on a different browser (say Chrome 50) by using the command. Setting the flag '-M'--> Y will run tests on Browserstack
+<pre lang='python'>
+py.test -B chrome -V 50 -M Y
+</pre>
+
+  ## **Saucelabs**
 
 # **Integration with CI**
 
@@ -251,15 +284,3 @@ To setup Continuous Integration using Jenkins and CircleCI, refer to our blog po
 ## **CircleCI**
 * [Get started with CircleCI](https://qxf2.com/blog/get-started-with-circleci/)
 * [CircleCI nightly automation](https://qxf2.com/blog/circleci-nightly-automation/)
-
-# **Integration with Testrail**
-
-Our framework is configured to report the automation test results to TestRail. It needs to know two things to go and update a test case result:
-* Test run id
-* Test case id
-
-We have implemented the 'report_to_testrail' method which when called from the test script with test case id and the test run id parameters will records results in TestRail. You can refer to [TestRail – Get your tests organized](https://qxf2.com/blog/testrail-get-your-tests-organized/) and [Reporting automation results to TestRail using Python](https://qxf2.com/blog/reporting-to-testrail-using-python/) for more details.
-
-# **Integration with Cloud**
-  ## **Browserstack**
-  ## **Saucelabs**
