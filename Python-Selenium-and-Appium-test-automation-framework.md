@@ -28,7 +28,6 @@
 
 ***
 #  **Introduction**
-
 ## About this document
 This document provides step by step guide on components of our automation framework and provides good usage examples which help you get setup with Qxf2 automation framework quickly. This framework is startup-friendly and suitable for early-stage products automation.
 
@@ -166,8 +165,6 @@ from table_object import Table_Object
 
 * The tutorial_redirect_page.py models the Page Object for the selenium-tutorial-redirect page.
 
-***
-
 ### **How to write your first test**
 Here is the sample test script for setting the name in the Name field of the form.
 
@@ -225,7 +222,7 @@ class Form_Object:
 </pre>
 
 For understanding xpath structure and writing xpath locators, refer to our blog [Getting started with xpaths](https://qxf2.com/blog/getting-started-with-xpaths/)
-
+***
 # **Execution**
 
 ## **How to run tests using pytest**
@@ -251,7 +248,7 @@ b) python tests/test_example_form.py (can also be used to run standalone test)
 c) python tests/test_example_form.py -B Chrome (to run against chrome)
 
 d) python tests/test_api_example.py (make sure to run sample cars-api available at qxf2/cars-api repository before api test run)
-
+***
 # **Integration with Testrail**
 
 Our framework is configured to report the automation test results to TestRail. It needs to know two things to go and update a test case result:
@@ -259,7 +256,7 @@ Our framework is configured to report the automation test results to TestRail. I
 * Test case id
 
 We have implemented the 'report_to_testrail' method which when called from the test script with test case id and the test run id parameters will records results in TestRail. You can refer to [TestRail – Get your tests organized](https://qxf2.com/blog/testrail-get-your-tests-organized/) and [Reporting automation results to TestRail using Python](https://qxf2.com/blog/reporting-to-testrail-using-python/) for more details.
-
+***
 # **Integration with Cloud**
   ## **Browserstack** 
 To run your automated tests using [Browserstack](https://www.browserstack.com/), you must provide a valid username and access key. This can be done either by using a .browserstack configuration file in the working directory or your home directory or by setting the BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY environment variables. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to Browserstack.
@@ -272,11 +269,13 @@ For Eg:- We use command line option '-M' run tests on Browserstack. For Example,
 py.test -B chrome -V 50 -M Y
 </pre>
 
-  ## **Saucelabs**
+## **Saucelabs**
 The driver factory in our framework is configured to use remote driver based on command line options. Python’s OptionParser module is used for parsing command-line options. We use option '-S' to run tests in Sauce Labs 
 <pre lang="python">
 pytest -S -k test_name</pre>
 
+For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
+***
 # **Integration with CI**
 
 To setup Continuous Integration using Jenkins and CircleCI, refer to our blog posts
@@ -287,3 +286,4 @@ To setup Continuous Integration using Jenkins and CircleCI, refer to our blog po
 ## **CircleCI**
 * [Get started with CircleCI](https://qxf2.com/blog/get-started-with-circleci/)
 * [CircleCI nightly automation](https://qxf2.com/blog/circleci-nightly-automation/)
+***
