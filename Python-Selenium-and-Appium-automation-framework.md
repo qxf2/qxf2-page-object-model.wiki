@@ -14,7 +14,7 @@
 * [**Integration with CI**](#integration-with-ci)
     1. [**Jenkins**](#jenkins)
     2. [**CircleCI**](#circleci)  
-* **Integration with Testrail**
+* [**Integration with Testrail**](#integration-with-testrail)
 * **Integration with Cloud**
     1. Browserstack
     2. Saucelabs
@@ -204,6 +204,10 @@ def test_example_form(base_url,browser,browser_version,os_version,os_name,remote
         test_obj.log_result(result_flag,
                             positive="Name was successfully set to: %s\n"%name,
                             negative="Failed to set name: %s \nOn url: %s\n"%(name,test_obj.get_current_url()))
+        test_obj.write('Script duration: %d seconds\n'%(int(time.time()-start_time))) 
+        #Update TestRail
+        case_id = testrail_file.test_example_form_name
+        test_obj.report_to_testrail(case_id,test_run_id,result_flag)
     except Exception,e:
         print "Exception when trying to run test:%s"%__file__
         print "Python says:%s"%str(e)
@@ -247,3 +251,11 @@ To setup Continuous Integration using Jenkins and CircleCI, refer to our blog po
 ## **CircleCI**
 * [Get started with CircleCI](https://qxf2.com/blog/get-started-with-circleci/)
 * [CircleCI nightly automation](https://qxf2.com/blog/circleci-nightly-automation/)
+
+# **Integration with Testrail**
+
+Our framework is configured to report the automation test results to TestRail. It needs to know two things to go and update a test case result:
+* Test run id
+* Test case id
+
+We have implemented the 'report_to_testrail' method which when called from the test script with test case id and the test run id parameters will records results in TestRail. You can refer to [TestRail – Get your tests organized](https://qxf2.com/blog/testrail-get-your-tests-organized/) and [Reporting automation results to TestRail using Python] (https://qxf2.com/blog/reporting-to-testrail-using-python/) for more details.
