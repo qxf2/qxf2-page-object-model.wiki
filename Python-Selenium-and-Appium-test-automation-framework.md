@@ -20,8 +20,10 @@
     2. [**CircleCI**](#circleci)  
 * [**Utilities**](#utilities)
     1. [**Slack Integration**](#slack-integration)
-    2. [**Wrapit - Screenshot and Exception handler**]
-    3. [**SSH**](#ssh)
+    2. [**Wrapit**](#wrapit)
+          * [**Screenshot**](#screenshot)
+          * [**Exception Handler**](#exeception-handler)
+    3. [**Secure Shell(SSH)**](#secure-shellssh)
     4. [**Gmail**](#gmail)
 
 ***
@@ -288,3 +290,38 @@ To setup Continuous Integration using Jenkins and CircleCI, refer to our blog po
 * [Get started with CircleCI](https://qxf2.com/blog/get-started-with-circleci/)
 * [CircleCI nightly automation](https://qxf2.com/blog/circleci-nightly-automation/)
 ***
+
+# **Utilities**
+## **Slack Integration**
+We created a utility script to post the test reports on Slack channel. You can generate Slack incoming webhook url by referring our blog  [Post pytest test results on Slack](https://qxf2.com/blog/post-pytest-test-results-on-slack/) and the generated incoming webhook URL in the script.
+
+To generate a test report in .txt or .log format, we need to use > test_report.log argument along with the pytest command:
+
+For Example, To run the test use the command - py.test -k example_form -I Y -r F -v > log/pytest_report.log
+
+## **Wrapit**
+Wrapper to hold decorator functions like exception handler, screenshot etc.,
+
+### **Screenshot**
+
+Our framework uses a decorator to take screenshots. These decorators are called before every method in page objects. A screenshot folder is created for every test script inside the parent screenshot directory. We use a wrapper @Wrapit._screenshot before a test method to take screenshots. The below code to set the name in the text field predefined with the decorator. 
+
+<pre lang="python">
+@Wrapit._screenshot
+def set_name(self,name):
+   "Set the name on the form"
+    result_flag = self.set_text(self.name_field,name)</pre>
+
+### **Exeception Handler**
+
+This is a decorator to handle exceptions. We use a wrapper @Wrapit._exceptionHandler before a test method to handle the exception. For Example,
+<pre lang = 'python'>
+ @Wrapit._exceptionHandler
+ def goto_menu_link(self,my_link,expected_url_string=None):
+     "Navigate to a link: Hover + Click or just Click"
+      split_link = my_link.split('>')
+</pre>
+
+## **Secure Shell(SSH)**
+
+This Utility script will ssh into a remote server and can execute certain commands. We implemented this using Python [Paramiko](http://docs.paramiko.org/en/2.4/) module. All the parameters are read from ssh_conf.py configuration file. We are reading the parameters like credentials, commands & file paths etc., To use this script the user can simply enter these parameters in the conf file and make a call to this script from the tests. You can use output variables stdout and stderr for further processing if needed. For more details, you can refer to our detail guide "SSH using python Paramiko" for more information.
