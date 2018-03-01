@@ -57,6 +57,8 @@ g) [ADVANCED and OPTIONAL] In case you have TestRail Integration update the 'con
 
 h) [ADVANCED and OPTIONAL] Refer 'utils/post_test_reports_to_slack.py'and add slack incoming webhook url if you want to post the test reports on Slack channel.
 
+i) [ADVANCED and OPTIONAL] Refer 'utils/ssh_util.py'and update the conf/ssh_conf.py with the host, port, username, password, commands if you want to connect and execute commands on remote server.
+
 If your setup goes well, you should be able to run a simple test with this command:
 
 * Chrome: python tests/test_example_form.py -B Chrome
@@ -70,23 +72,24 @@ If your setup goes well, you should be able to run a simple test with this comma
 Project Root
    
    |_ conf: For all configurations and credential files
+   
+   |_ app: Contains mobile APK file
+
+   |_ endpoints: Contains our Base Mechanize, different End Points, API Player, API Interface
 
    |_ log: Log files for all tests
 
    |_ page_objects: Contains our Base Page, different Page Objects, DriverFactory, PageFactory
-
-   |_ endpoints: Contains our Base Mechanize, different End Points, API Player, API Interface
-
-   |_ app: Contains mobile APK file
 
    |_ screenshots: For screenshots
 
    |_ tests: Put your tests here
 
    |_ utils: All utility modules (email_util,TestRail, ssh_util, BrowserStack, Base Logger, post_test_reports_to_slack) are kept in this folder
+   |_ conftest.py
 </pre>
 
-a) **conf** -  All the configurations and credential files are maintained in the .conf file. Each parameter in the conf file is stored as key/value pair. In our framework, we are using conf files for fetching these data and locator values. For example, the details like name, email, phone, and gender are stored in a conf file as shown below.
+a) **conf** -  All the configurations and credential files are maintained in the .conf file. Each parameter in the conf file is stored as key/value pair. In our framework, we are using conf files for fetching the data and locator values. For example, the details like name, email, phone, and gender are stored in a conf file as shown below.
 
 <pre lang='python'>
 example_conf.py
@@ -106,37 +109,38 @@ email = conf.email
 phone = conf.phone_no
 gender = conf.gender</pre>
 
-b) **log** - While running a test, we may need some information to be logged in the console and a log file. Information could be any detail depending on our need. This information helps us to understand the test steps and any failure/success of the test execution. We have a class called Base_Logging() which wraps around Python's logging module and takes care of logging functionality.
+b) **log** - While running a test, we may need some information to be logged in the console and a log file. Information could be any detail depending on our project requirement. This information helps us to understand the test steps and any failure/success of the test execution. We have a class called Base_Logging() which wraps around Python's logging module and takes care of logging functionality.
 
-c) **page_objects** - This folder consists of Page objects that represent a webpage. The Page object model makes it easy and quick to modify tests to suit corresponding changes in the GUI. We created a Page object for each page. The test script will interact with the methods defined in these Page objects. For more details about Page Object model refer to 
+c) **page_objects** - This folder consists of Page Objects that represent a webpage. The Page Object Model makes it easy and quick to modify tests to suit corresponding changes in the GUI. We created a Page object for each page. The test script will interact with the methods defined in these Page objects. For more details about Page Object model refer to 
 our blogs on [Page Object Model](https://qxf2.com/blog/page-object-model-selenium-python/) and [Page Object Tutorial](https://qxf2.com/blog/page-object-tutorial/)
 
-d) **tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. We have sample tests in the repository that would fill the form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements do not affect the test script just changing the locators.py is enough.
+d) **tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. The sample tests in the repository would fill the example form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements can be handled by updating the locators_conf.py without changing the test script.
 
 ***
 
 # **Quick Start Guide**
 
 ##  **Sample Application**
-The sample application for this guide is a simple webpage having some common HTML elements that you will interact with on a webpage. The two web pages are:
+The sample application used for this guide is having two web pages, the main web page having some common HTML elements that you will interact and other is a redirect page. 
 <ul>
  	<li><a href="https://qxf2.com/selenium-tutorial-main">selenium-tutorial-main</a></li>
  	<li><a href="https://qxf2.com/selenium-tutorial-redirect">selenium-tutorial-redirect</a></li>
 </ul>
 
-The web page allows a user to do things:
+The main web page allows a user to do things:
 
 * Navigate to a specific URL
 * Fill text fields 
 * Set a dropdown
 * Enable/disable a checkbox
 * Click a button
+* Identify elements without ids
 * Hover and click
 * Get the text from a table row 
 * Get text in a cell of a table
 
 ## **Usage Example**
-We are going to explain about page objects with a very simple test case. You can find the corresponding code on our GitHub repository.
+We are going to explain about Page Objects with a very simple test case. You can find the corresponding code on our GitHub repository.
 * Goto https://qxf2.com/selenium-tutorial-main
 * Fill the example form
 * Click on Click me! button
