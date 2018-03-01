@@ -324,4 +324,44 @@ This is a decorator to handle exceptions. We use a wrapper @Wrapit._exceptionHan
 
 ## **Secure Shell(SSH)**
 
-This Utility script will ssh into a remote server and can execute certain commands. We implemented this using Python [Paramiko](http://docs.paramiko.org/en/2.4/) module. All the parameters are read from ssh_conf.py configuration file. We are reading the parameters like credentials, commands & file paths etc., To use this script the user can simply enter these parameters in the conf file and make a call to this script from the tests. You can use output variables stdout and stderr for further processing if needed. For more details, you can refer to our detail guide "SSH using python Paramiko" for more information.
+This Utility script will SSH into a remote server and can execute certain SSH commands. We implemented this using Python [Paramiko](http://docs.paramiko.org/en/2.4/) module. All the parameters are read from ssh_conf.py configuration file. We are reading the parameters like login credentials, key, commands & file paths etc., To use this script the user can simply enter these parameters in the conf file and make a call to this script from the tests. You can use output variables stdout and stderr for further processing if needed. 
+<pre lang='python'>
+#---USAGE EXAMPLES
+if __name__=='__main__':
+    print "Start of %s"%__file__
+     
+    #Initialize the ssh object
+    ssh_obj = Ssh_Util()
+
+    #Sample code to execute commands
+    if ssh_obj.execute_command(ssh_obj.commands) is True:
+        print "Commands executed successfully\n"
+    else:
+        print "Unable to execute the commands"
+</pre>
+
+For more details, you can refer to our detail guide "SSH using python Paramiko" for more information. 
+
+## **Gmail**
+
+A simple IMAP util will help with account activation. You can connect to your IMAP host, login to the email, fetch latest messages in the inbox, search for a subject and return the latest unique ids of the emails, parses the email message and handles multipart messages. All the parameters need to for script are maintained in gmail_conf.py file. For example, 
+<pre lang='python'>
+#---EXAMPLE USAGE---
+if __name__=='__main__':
+    #Fetching conf details from the conf file
+    imap_host = conf_file.imaphost
+    username = conf_file.gmail_user
+    password = conf_file.gmail_app_password
+
+    #Initialize the email object
+    email_obj = Email_Util()
+
+    #Connect to the IMAP host
+    email_obj.connect(imap_host)
+    
+    #Login
+    if email_obj.login(username,password):
+        print "PASS: Successfully logged in."
+    else:
+        print "FAIL: Failed to login"
+</pre>
