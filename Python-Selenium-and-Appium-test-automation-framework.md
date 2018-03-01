@@ -277,7 +277,8 @@ You can configure py.test to run our tests on Browserstack by providing fixtures
 @pytest.fixture
 def remote_flag():
     "pytest fixture for browserstack/sauce flag"
-    return pytest.config.getoption("-M")```
+    return pytest.config.getoption("-M")
+```
 
 You can follow the step by step guide and the detailed code samples given in our post [How to configure py.test to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring py.test to work with Browerstack.
 
@@ -286,8 +287,7 @@ For Eg:- We use command line option '-M' to run tests on the remote. For Example
 
 ## **Saucelabs**
 To run your automated tests using [Saucelabs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM set to 'SL'. You can also configure py.test to run tests on Saucelabs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to py.test. 
-```py.test -B chrome -V 50 -M Y```
-For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
+```py.test -B chrome -V 50 -M Y```. For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
 
 ***
 # **Integration with CI**
@@ -322,7 +322,8 @@ Our framework uses a decorator to take screenshots. These decorators are called 
 @Wrapit._screenshot
 def set_name(self,name):
    "Set the name on the form"
-    result_flag = self.set_text(self.name_field,name)```
+    result_flag = self.set_text(self.name_field,name)
+```
 
 ### **Exeception Handler**
 
