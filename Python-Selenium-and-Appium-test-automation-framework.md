@@ -68,7 +68,7 @@ If your setup goes well, you should be able to run a simple test with this comma
 ***
 
 # **Directory structure of our current Templates**
-<pre lang='python'>
+```
 Project Root
    
    |_ conf: For all configurations and credential files
@@ -86,28 +86,29 @@ Project Root
    |_ tests: Put your tests here
 
    |_ utils: All utility modules (email_util,TestRail, ssh_util, BrowserStack, Base Logger, post_test_reports_to_slack) are kept in this folder
+   
    |_ conftest.py
-</pre>
+```
 
 a) **conf** -  All the configurations and credential files are maintained in the .conf file. Each parameter in the conf file is stored as key/value pair. In our framework, we are using conf files for fetching the data and locator values. For example, the details like name, email, phone, and gender are stored in a conf file as shown below.
 
-<pre lang='python'>
+```
 example_conf.py
 
 name = "name"
 email = "email"
 phone_no = phone_no
-gender = "gender"</pre>
-
+gender = "gender"
+```
 The same details can be fetched from the example_conf.py file using the below code in the test script.
-
-<pre lang='python'>
+```
 import conf.example_conf as conf
 
 name = conf.name
 email = conf.email
 phone = conf.phone_no
-gender = conf.gender</pre>
+gender = conf.gender
+```
 
 b) **log** - While running a test, we may need some information to be logged in the console and a log file. Information could be any detail depending on our project requirement. This information helps us to understand the test steps and any failure/success of the test execution. We have a class called Base_Logging() which wraps around Python's logging module and takes care of logging functionality.
 
@@ -122,11 +123,10 @@ d) **tests** - This folder consists of sample test scripts to validate the workf
 
 ##  **Sample Application**
 The sample application used for this guide is having two web pages, the main web page having some common HTML elements that you will interact and other is a redirect page. 
-<ul>
- 	<li><a href="https://qxf2.com/selenium-tutorial-main">selenium-tutorial-main</a></li>
- 	<li><a href="https://qxf2.com/selenium-tutorial-redirect">selenium-tutorial-redirect</a></li>
-</ul>
 
+* [selenium-tutorial-main](https://qxf2.com/selenium-tutorial-main)
+* [selenium-tutorial-redirect](https://qxf2.com/selenium-tutorial-redirect)
+ 
 The main web page allows a user to do things:
 
 * Navigate to a specific URL
@@ -154,27 +154,25 @@ The selenium-tutorial-main web page consists of a header, footer, form and table
 
 We have created Page Objects for the following:
 
-* header_object.py models the header objects like the logo, the tag-line and the hamburger menu as Page objects. 
+* ```header_object.py``` models the header objects like the logo, the tag-line and the hamburger menu as Page objects. 
 
-* footer_object.py models the footer objects like menu and copyrights as Page objects.
+* ```footer_object.py``` models the footer objects like menu and copyrights as Page objects.
 
-* form_object.py models the form on the selenium-tutorial-main page as Page objects. The form consists of some input fields, a drop-down, a checkbox and a button. This script has all the action methods like set_name(), set_phone()etc., to set the corresponding values in the form, which are fetched from the locators using XPath. In this guide, we will be referring to this Page Object only.
+* ```form_object.py``` models the form on the selenium-tutorial-main page as Page objects. The form consists of some input fields, a drop-down, a checkbox and a button. This script has all the action methods like set_name(), set_phone()etc., to set the corresponding values in the form, which are fetched from the locators using XPath. In this guide, we will be referring to this Page Object only.
 
-* The tutorial_main_page.py models the selenium-tutorial-main page. Since the page consists of a header, footer, form and table objects, we do an import of all the Page Objects.
-<pre lang='python'>
+* ```tutorial_main_page.py``` models the selenium-tutorial-main page. Since the page consists of a header, footer, form and table objects, we do an import of all the Page Objects.
+```
 from header_object import Header_Object
 from footer_object import Footer_Object
 from form_object import Form_Object
 from table_object import Table_Object
-</pre>
+```
 
-* The tutorial_redirect_page.py models the Page Object for the selenium-tutorial-redirect page.
+* ```tutorial_redirect_page.py``` models the Page Object for the selenium-tutorial-redirect page.
 
 ### **How to write your first test**
 Here is the sample test script for setting the name in the Name field of the example form.
-
-<pre lang ='python'>
-
+```
 #The import statements import: standard Python modules,conf,credential files
 from page_objects.PageFactory import PageFactory
 from utils.Option_Parser import Option_Parser
@@ -210,13 +208,13 @@ def test_example_form(base_url,browser,browser_version,os_version,os_name,remote
         print "Exception when trying to run test:%s"%__file__
         print "Python says:%s"%str(e)
     assert expected_pass == actual_pass
-</pre>
+```
 
 ## **How to locate elements**
 
 We used XPath selector for locating the web elements and stored the locator information in the locators_conf.py file. In the Page Object ```form_object.py```, we are fetching the locators and setting the corresponding values in the set_name() method.
 
-<pre lang='python'>
+```
 form_object.py 
 
 import conf.locators_conf as locators
@@ -225,9 +223,10 @@ class Form_Object:
     #locators
     name_field = locators.name_field
     email_field = locators.email_field
-</pre>
+```
 
 For understanding XPath structure and writing XPath locators, refer to our blog [Getting started with xpaths](https://qxf2.com/blog/getting-started-with-xpaths/)
+
 ***
 # **Execution**
 
@@ -274,11 +273,11 @@ To run your automated tests using [Browserstack](https://www.browserstack.com/),
 
 You can configure py.test to run our tests on Browserstack by providing fixtures for command line parameters like the browser, the browser version, the operating system, the operating system version. These fixtures are stored in conftest.py file as shown below.
 
-<pre lang='python'>
+```
 @pytest.fixture
 def remote_flag():
     "pytest fixture for browserstack/sauce flag"
-    return pytest.config.getoption("-M")</pre>
+    return pytest.config.getoption("-M")```
 
 You can follow the step by step guide and the detailed code samples given in our post [How to configure py.test to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring py.test to work with Browerstack.
 
@@ -319,27 +318,27 @@ Wrappers to hold decorator functions like exception handler, screenshot etc.,
 
 Our framework uses a decorator to take screenshots. These decorators are called before every method in Page Objects. A screenshot folder is created for every test script inside the parent screenshot directory. We use a wrapper @Wrapit._screenshot before a test method to take screenshots. The below code sets the name in the text field predefined with the decorator. 
 
-<pre lang="python">
+```
 @Wrapit._screenshot
 def set_name(self,name):
    "Set the name on the form"
-    result_flag = self.set_text(self.name_field,name)</pre>
+    result_flag = self.set_text(self.name_field,name)```
 
 ### **Exeception Handler**
 
 This is a decorator to handle exceptions. We use a wrapper @Wrapit._exceptionHandler before a test method to handle the exception. For Example,
-<pre lang = 'python'>
+```
  @Wrapit._exceptionHandler
  def goto_menu_link(self,my_link,expected_url_string=None):
      "Navigate to a link: Hover + Click or just Click"
       split_link = my_link.split('>')
-</pre>
+```
 
 ## **Secure Shell(SSH)**
 
 This Utility script will SSH into a remote server and executes SSH commands. We implemented this using Python [Paramiko](http://docs.paramiko.org/en/2.4/) module. All the parameters are read from the ssh_conf.py configuration file. We are reading the parameters like login credentials, key, commands & file paths etc., To use this script, simply fill these parameter details in the conf file and make a call to this script from your tests as shown below. The output variables stdout and stderr can be used for further processing if needed. 
 
-<pre lang='python'>
+```
 #---USAGE EXAMPLES
 if __name__=='__main__':
     print "Start of %s"%__file__
@@ -352,7 +351,7 @@ if __name__=='__main__':
         print "Commands executed successfully\n"
     else:
         print "Unable to execute the commands"
-</pre>
+```
 
 For more details, you can refer to our detail guide "SSH using python Paramiko" for more information. 
 
@@ -360,7 +359,7 @@ For more details, you can refer to our detail guide "SSH using python Paramiko" 
 
 A simple IMAP util is used to interact with IMAP servers. You can connect to your IMAP host, login to the email, fetch latest messages in the inbox, search for a subject and return the latest unique ids of the emails, fetch the email body for a given uid etc., All the parameters needed for this script are maintained in gmail_conf.py file. 
 
-<pre lang='python'>
+```
 #---EXAMPLE USAGE---
 if __name__=='__main__':
     #Fetching conf details from the conf file
@@ -379,4 +378,4 @@ if __name__=='__main__':
         print "PASS: Successfully logged in."
     else:
         print "FAIL: Failed to login"
-</pre>
+```
