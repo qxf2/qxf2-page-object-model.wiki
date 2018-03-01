@@ -238,8 +238,8 @@ a) py.test [options]
 -B all	used to run the test against multiple browser 			E.g: py.test -B all(This will run each test against the list of browsers specified in the conftest.py file,firefox and chrome in our case)
 -V/-O	used to run against different browser versions/os versions	E.g: py.test -V 44 -O 8 (This will run each test 4 times in different browser version(default=45 & 44) and OS(default=7 & 8) combination)
 -h	help for more options 						E.g: py.test -h
--k      used to run tests which match the given substring expresion 	E.g: py.test -k table  (This will trigger test_example_table.py test)
--I	used to post pytest reports on the Slack channel		E.g: py.test -I Y -v > log/pytest_report.log
+-k      used to run tests which match the given substring expression 	E.g: py.test -k table  (This will trigger test_example_table.py test)
+-S	used to post pytest reports on the Slack channel		E.g: py.test -S Y -v > log/pytest_report.log
 -n 	used to run tests in parallel					E.g: py.test -n 3 -v (This will run three tests in parallel)
 </pre>
 
@@ -259,25 +259,26 @@ We have implemented the 'report_to_testrail' method which when called from the t
 ***
 # **Integration with Cloud**
 ## **Browserstack** 
-To run your automated tests using [Browserstack](https://www.browserstack.com/), you must provide a valid username and access key. In our framework, the username, access key, and REMOTE_BROWSER_PLATFROM are fetched from the remote_credentials.py configuration file. You can set REMOTE_BROWSER_PLATFROM set to 'BS' to run on Browserstack. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to Browserstack.
 
-We configured pytest to run our tests on Browserstack. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to pytest. You can follow the step by step guide and the detailed code samples given in our post [How to configure pytest to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring pytest to work with Browerstack.
+To run your automated tests using [Browserstack](https://www.browserstack.com/), you must provide a valid username, access key, and parameter called REMOTE_BROWSER_PLATFROM. These parameters are fetched from the remote_credentials.py configuration file in our framework. You can set REMOTE_BROWSER_PLATFROM to 'BS' to run on Browserstack. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to Browserstack.
 
-For Eg:- We use command line option '-M' run tests on Browserstack. For Example, if you want can run this test on a different browser (say Chrome 50) simply setting the flag '-M'--> Y will run the tests in Browserstack.
-
+You can configure py.test to run our tests on Browserstack by providing fixtures for command line parameters like the browser, the browser version, the operating system, the operating system version. These fixtures are stored in conftest.py file as shown below.
 <pre lang='python'>
-py.test -B chrome -V 50 -M Y
-</pre>
+@pytest.fixture
+def remote_flag():
+    "pytest fixture for browserstack/sauce flag"
+    return pytest.config.getoption("-M")</pre>
+
+You can follow the step by step guide and the detailed code samples given in our post [How to configure py.test to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring py.test to work with Browerstack.
+
+For Eg:- We use command line option '-M' to run tests on the remote. For Example, You can run this test on a different platform (say OS X Yosemite) using a different browser (say Chrome 50) by using the command:
+```py.test -B chrome -V 50 -P "OS X" -O Yosemite -M y```
 
 ## **Saucelabs**
-To run your automated tests using [Saucelabs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM set to 'SL'. You can also configure pytest to run tests on Saucelabs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to pytest. 
-
-For Eg:- We use command line option '-S' run tests on Saucelabs. For Example, if you want can run this test on a different browser (say Chrome 50) simply setting the flag '-S'--> Y will run the tests in Saucelabs.
-
-<pre lang='python'>
-py.test -B chrome -V 50 -S Y
-</pre>
+To run your automated tests using [Saucelabs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM set to 'SL'. You can also configure py.test to run tests on Saucelabs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to py.test. 
+```py.test -B chrome -V 50 -M Y```
 For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
+
 ***
 # **Integration with CI**
 
@@ -293,18 +294,19 @@ To setup Continuous Integration using Jenkins and CircleCI, refer to our blog po
 
 # **Utilities**
 ## **Slack Integration**
-We created a utility script to post the test reports on Slack channel. You can generate Slack incoming webhook url by referring our blog  [Post pytest test results on Slack](https://qxf2.com/blog/post-pytest-test-results-on-slack/) and the generated incoming webhook URL in the script.
+We created a utility script to post the test reports on Slack channel. You can generate Slack incoming webhook URL by referring our blog [Post pytest test results on Slack](https://qxf2.com/blog/post-pytest-test-results-on-slack/) and use the generated incoming webhook URL in the script.
 
-To generate a test report in .txt or .log format, we need to use > test_report.log argument along with the pytest command:
+To generate a test report in .txt or .log format, use '> test_report.log' argument in the py.test command:
 
-For Example, To run the test use the command - py.test -k example_form -I Y -r F -v > log/pytest_report.log
+For Example, To run the test use the command -> ```py.test -v -I Y > pytest_report.log```
 
 ## **Wrapit**
-Wrapper to hold decorator functions like exception handler, screenshot etc.,
+
+Wrappers to hold decorator functions like exception handler, screenshot etc.,
 
 ### **Screenshot**
 
-Our framework uses a decorator to take screenshots. These decorators are called before every method in page objects. A screenshot folder is created for every test script inside the parent screenshot directory. We use a wrapper @Wrapit._screenshot before a test method to take screenshots. The below code to set the name in the text field predefined with the decorator. 
+Our framework uses a decorator to take screenshots. These decorators are called before every method in Page Objects. A screenshot folder is created for every test script inside the parent screenshot directory. We use a wrapper @Wrapit._screenshot before a test method to take screenshots. The below code sets the name in the text field predefined with the decorator. 
 
 <pre lang="python">
 @Wrapit._screenshot
@@ -324,7 +326,8 @@ This is a decorator to handle exceptions. We use a wrapper @Wrapit._exceptionHan
 
 ## **Secure Shell(SSH)**
 
-This Utility script will SSH into a remote server and can execute certain SSH commands. We implemented this using Python [Paramiko](http://docs.paramiko.org/en/2.4/) module. All the parameters are read from ssh_conf.py configuration file. We are reading the parameters like login credentials, key, commands & file paths etc., To use this script the user can simply enter these parameters in the conf file and make a call to this script from the tests. You can use output variables stdout and stderr for further processing if needed. 
+This Utility script will SSH into a remote server and executes SSH commands. We implemented this using Python [Paramiko](http://docs.paramiko.org/en/2.4/) module. All the parameters are read from the ssh_conf.py configuration file. We are reading the parameters like login credentials, key, commands & file paths etc., To use this script, simply fill these parameter details in the conf file and make a call to this script from your tests as shown below. The output variables stdout and stderr can be used for further processing if needed. 
+
 <pre lang='python'>
 #---USAGE EXAMPLES
 if __name__=='__main__':
@@ -344,7 +347,8 @@ For more details, you can refer to our detail guide "SSH using python Paramiko" 
 
 ## **Gmail**
 
-A simple IMAP util will help with account activation. You can connect to your IMAP host, login to the email, fetch latest messages in the inbox, search for a subject and return the latest unique ids of the emails, parses the email message and handles multipart messages. All the parameters need to for script are maintained in gmail_conf.py file. For example, 
+A simple IMAP util is used to interact with IMAP servers. You can connect to your IMAP host, login to the email, fetch latest messages in the inbox, search for a subject and return the latest unique ids of the emails, fetch the email body for a given uid etc., All the parameters needed for this script are maintained in gmail_conf.py file. 
+
 <pre lang='python'>
 #---EXAMPLE USAGE---
 if __name__=='__main__':
