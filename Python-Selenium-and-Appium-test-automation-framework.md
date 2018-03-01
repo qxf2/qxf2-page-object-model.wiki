@@ -6,7 +6,7 @@
 * [**Quick Start Guide**](#quick-start-guide)
     1. [**Sample Application**](#sample-application)
     2. [**Usage Example**](#usage-example)
-       * [**How to define the page objects**](#how-to-define-the-page-objects)
+       * [**How to define the Page Objects**](#how-to-define-the-page-objects)
        * [**How to write your first test**](#how-to-write-your-first-test)
        * [**How to locate elements**](#how-to-locate-elements)
 * [**Execution**](#execution)    
@@ -140,26 +140,27 @@ The main web page allows a user to do things:
 * Get text in a cell of a table
 
 ## **Usage Example**
-We are going to explain about Page Objects with a very simple test case. You can find the corresponding code on our GitHub repository.
+We are going to explain about Page Objects with a very simple test case. You can find the corresponding code in our [GitHub Repository](https://github.com/qxf2/qxf2-page-object-model).
+
 * Goto https://qxf2.com/selenium-tutorial-main
 * Fill the example form
 * Click on Click me! button
 
-Our sample tests(test_example_form.py) would fill the example form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Each page of the application to be tested is treated like an object which has the variables (xpaths) and methods (actions that can be performed on that particular page). 
+Our sample tests(test_example_form.py) would fill the example form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Each page of the application to be tested is treated like an Object which has the variables (xpaths) and methods (actions that can be performed on that particular page). 
 
-### **How to define the page objects**
+### **How to define the Page Objects**
 
 The selenium-tutorial-main web page consists of a header, footer, form and table objects. The header and footer objects are common across both the pages. The form and table objects are specific to the webpage. 
 
-We have created Page objects for the following:
+We have created Page Objects for the following:
 
 * header_object.py models the header objects like the logo, the tag-line and the hamburger menu as Page objects. 
 
 * footer_object.py models the footer objects like menu and copyrights as Page objects.
 
-* form_object.py models the form on the selenium-tutorial-main page as Page objects. The form consists of some input fields, a drop-down, a checkbox and a button. This script has all the action methods like set_name(), set_phone()etc., which sets the corresponding values in the form fetched from the locators using xpath. In this example, we will be only referring to this Page Object.
+* form_object.py models the form on the selenium-tutorial-main page as Page objects. The form consists of some input fields, a drop-down, a checkbox and a button. This script has all the action methods like set_name(), set_phone()etc., to set the corresponding values in the form, which are fetched from the locators using XPath. In this guide, we will be referring to this Page Object only.
 
-* The tutorial_main_page.py class models the selenium-tutorial-main page. Since the page consists of a header, footer, form and table objects, we do an import of all the Page objects.
+* The tutorial_main_page.py models the selenium-tutorial-main page. Since the page consists of a header, footer, form and table objects, we do an import of all the Page Objects.
 <pre lang='python'>
 from header_object import Header_Object
 from footer_object import Footer_Object
@@ -170,7 +171,7 @@ from table_object import Table_Object
 * The tutorial_redirect_page.py models the Page Object for the selenium-tutorial-redirect page.
 
 ### **How to write your first test**
-Here is the sample test script for setting the name in the Name field of the form.
+Here is the sample test script for setting the name in the Name field of the example form.
 
 <pre lang ='python'>
 
@@ -213,7 +214,8 @@ def test_example_form(base_url,browser,browser_version,os_version,os_name,remote
 
 ## **How to locate elements**
 
-We used xpaths selector for locating the web elements and store the locator information in the locators_conf.py file. In the Page Object form_object.py, we are fetching the locators and setting the corresponding values in the set_name() method.
+We used XPath selector for locating the web elements and stored the locator information in the locators_conf.py file. In the Page Object ```form_object.py```, we are fetching the locators and setting the corresponding values in the set_name() method.
+
 <pre lang='python'>
 form_object.py 
 
@@ -225,15 +227,15 @@ class Form_Object:
     email_field = locators.email_field
 </pre>
 
-For understanding xpath structure and writing xpath locators, refer to our blog [Getting started with xpaths](https://qxf2.com/blog/getting-started-with-xpaths/)
+For understanding XPath structure and writing XPath locators, refer to our blog [Getting started with xpaths](https://qxf2.com/blog/getting-started-with-xpaths/)
 ***
 # **Execution**
 
 ## **How to run tests using pytest**
 
-Commands for running tests:
+Below are few options for running tests using py.test
 
-a) py.test [options]
+a) ```py.test [options]```
 
 <pre lang='python'>
 -s	used to display the output on the screen			E.g: py.test -s (This will run all the tests in the directory and subdirectories)
@@ -247,26 +249,31 @@ a) py.test [options]
 -n 	used to run tests in parallel					E.g: py.test -n 3 -v (This will run three tests in parallel)
 </pre>
 
-b) python tests/test_example_form.py (can also be used to run standalone test)
+b) ```python tests/test_example_form.py``` (can also be used to run standalone test)
 
-c) python tests/test_example_form.py -B Chrome (to run against chrome)
+c) ```python tests/test_example_form.py -B Chrome``` (to run against chrome)
 
-d) python tests/test_api_example.py (make sure to run sample cars-api available at qxf2/cars-api repository before api test run)
+d) ```python tests/test_api_example.py``` (make sure to run sample cars-api available at qxf2/cars-api repository before api test run)
+
 ***
+
 # **Integration with Testrail**
 
 Our framework is configured to report the automation test results to TestRail. It needs to know two things to go and update a test case result:
+
 * Test run id
 * Test case id
 
 We have implemented the 'report_to_testrail' method which when called from the test script with test case id and the test run id parameters will records results in TestRail. You can refer to [TestRail – Get your tests organized](https://qxf2.com/blog/testrail-get-your-tests-organized/) and [Reporting automation results to TestRail using Python](https://qxf2.com/blog/reporting-to-testrail-using-python/) for more details.
 ***
+
 # **Integration with Cloud**
 ## **Browserstack** 
 
 To run your automated tests using [Browserstack](https://www.browserstack.com/), you must provide a valid username, access key, and parameter called REMOTE_BROWSER_PLATFROM. These parameters are fetched from the remote_credentials.py configuration file in our framework. You can set REMOTE_BROWSER_PLATFROM to 'BS' to run on Browserstack. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to Browserstack.
 
 You can configure py.test to run our tests on Browserstack by providing fixtures for command line parameters like the browser, the browser version, the operating system, the operating system version. These fixtures are stored in conftest.py file as shown below.
+
 <pre lang='python'>
 @pytest.fixture
 def remote_flag():
