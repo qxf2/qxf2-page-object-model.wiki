@@ -256,8 +256,8 @@ Our framework is configured to report the automation test results to TestRail. I
 We have implemented the 'report_to_testrail' method which when called from the test script with test case id and the test run id parameters will records results in TestRail. You can refer to [TestRail – Get your tests organized](https://qxf2.com/blog/testrail-get-your-tests-organized/) and [Reporting automation results to TestRail using Python](https://qxf2.com/blog/reporting-to-testrail-using-python/) for more details.
 ***
 # **Integration with Cloud**
-  ## **Browserstack** 
-To run your automated tests using [Browserstack](https://www.browserstack.com/), you must provide a valid username and access key. This can be done either by using a .browserstack configuration file in the working directory or your home directory or by setting the BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY environment variables. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to Browserstack.
+## **Browserstack** 
+To run your automated tests using [Browserstack](https://www.browserstack.com/), you must provide a valid username and access key. In our framework, the username, access key, and REMOTE_BROWSER_PLATFROM are fetched from the remote_credentials.py configuration file. You can set REMOTE_BROWSER_PLATFROM set to 'BS' to run on Browserstack. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to Browserstack.
 
 We configured pytest to run our tests on Browserstack. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to pytest. You can follow the step by step guide and the detailed code samples given in our post [How to configure pytest to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring pytest to work with Browerstack.
 
@@ -268,10 +268,13 @@ py.test -B chrome -V 50 -M Y
 </pre>
 
 ## **Saucelabs**
-The driver factory in our framework is configured to use remote driver based on command line options. Python’s OptionParser module is used for parsing command-line options. We use option '-S' to run tests in Sauce Labs 
-<pre lang="python">
-py.test -S -k test_name</pre>
+To run your automated tests using [Saucelabs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM set to 'SL'. You can also configure pytest to run tests on Saucelabs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to pytest. 
 
+For Eg:- We use command line option '-S' run tests on Saucelabs. For Example, if you want can run this test on a different browser (say Chrome 50) simply setting the flag '-S'--> Y will run the tests in Saucelabs.
+
+<pre lang='python'>
+py.test -B chrome -V 50 -S Y
+</pre>
 For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
 ***
 # **Integration with CI**
