@@ -182,7 +182,7 @@ import conf.testrail_caseid_conf as testrail_file
 def test_example_form(base_url,browser,browser_version,os_version,os_name,remote_flag,testrail_flag,test_run_id):
     "Run the test"
     try:
-	#Initalize flags for tests summary
+	#Initalize flags expected and actual pass value is used to keep track of the number of passed and failed
         expected_pass = 0
         actual_pass = -1
 
@@ -199,7 +199,7 @@ def test_example_form(base_url,browser,browser_version,os_version,os_name,remote
         phone = conf.phone_no
         gender = conf.gender
  
-        #4. Set name in form
+        #4. Set name in example form
         result_flag = test_obj.set_name(name) 
         test_obj.log_result(result_flag,
                             positive="Name was successfully set to: %s\n"%name,
@@ -271,7 +271,7 @@ We have implemented the 'report_to_testrail' method which when called from the t
 
 To run your automated tests using [Browserstack](https://www.browserstack.com/), you must provide a valid username, access key, and parameter called REMOTE_BROWSER_PLATFROM. These parameters are fetched from the remote_credentials.py configuration file in our framework. You can set REMOTE_BROWSER_PLATFROM to 'BS' to run on Browserstack. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to Browserstack.
 
-You can configure py.test to run our tests on Browserstack by providing fixtures for command line parameters like the browser, the browser version, the operating system, the operating system version. These fixtures are stored in conftest.py file as shown below.
+You can configure py.test to run your tests on Browserstack by providing fixtures for command line parameters like the browser, the browser version, the operating system, the operating system version. These fixtures are stored in conftest.py file as shown below.
 
 ```
 @pytest.fixture
@@ -287,7 +287,7 @@ For Eg:- We use command line option '-M' to run tests on the remote. For Example
 
 ## **Saucelabs**
 To run your automated tests using [Saucelabs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM set to 'SL'. You can also configure py.test to run tests on Saucelabs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to py.test. 
-```py.test -B chrome -V 50 -M Y```. For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
+```py.test -B chrome -V 50 -M y```. For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
 
 ***
 # **Integration with CI**
