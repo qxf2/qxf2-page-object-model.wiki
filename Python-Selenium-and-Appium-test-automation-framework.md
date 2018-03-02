@@ -12,11 +12,11 @@ Table of contents:
        * [How to write your first test](#how-to-write-your-first-test)
        * [How to locate elements](#how-to-locate-elements)
 * [Execution](#execution)    
-    1. [How to run tests using pytest](#how-to-run-tests-using-pytest)
+    1. [How to run tests](#how-to-run-tests)
 * [Integration with Testrail](#integration-with-testrail)
 * [Integration with Cloud Services](#integration-with-cloud-services)
-    1. [Browserstack](#browserstack)
-    2. [Saucelabs](#saucelabs)
+    1. [BrowserStack](#browserstack)
+    2. [Sauce Labs](#sauce-labs)
 * [Integration with CI](#integration-with-ci)
     1. [Jenkins](#jenkins)
     2. [CircleCI](#circleci)  
@@ -266,11 +266,11 @@ We have implemented the 'report_to_testrail' method which when called from the t
 ***
 
 # **Integration with Cloud Services**
-## **Browserstack** 
+## **BrowserStack** 
 
-To run your automated tests using [Browserstack](https://www.browserstack.com/), you must provide a valid username, access key, and parameter called REMOTE_BROWSER_PLATFROM. These parameters are fetched from the remote_credentials.py configuration file in our framework. You can set REMOTE_BROWSER_PLATFROM to 'BS' to run on Browserstack. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to Browserstack.
+To run your automated tests using [BrowserStack](https://www.browserstack.com/), you must provide a valid username, access key, and parameter called REMOTE_BROWSER_PLATFROM. These parameters are fetched from the remote_credentials.py configuration file in our framework. You can set REMOTE_BROWSER_PLATFROM to 'BS' to run on BrowserStack. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to BrowserStack.
 
-We configured py.test to run tests on Browserstack by providing fixtures for command line parameters like the browser, the browser version, the operating system, the operating system version. These fixtures are stored in conftest.py file as shown below.
+We configured py.test to run tests on BrowserStack by providing fixtures for command line parameters like the browser, the browser version, the operating system, the operating system version. These fixtures are stored in conftest.py file as shown below.
 
 ```
 @pytest.fixture
@@ -279,13 +279,13 @@ def remote_flag():
     return pytest.config.getoption("-M")
 ```
 
-You can follow the step by step guide and the detailed code samples given in our post [How to configure py.test to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring py.test to work with Browerstack.
+You can follow the step by step guide and the detailed code samples given in our post [How to configure py.test to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring py.test to work with BrowerStack.
 
 In case you want to run the test in remote, use command line option '-M' in the py.test. For Example:- If you want to run example test shown above on OS X Yosemite using a Chrome browser use the below command:
 ```py.test -B chrome -V 50 -P "OS X" -O Yosemite -M y```
 
-## **Saucelabs**
-In case you want to run automated tests using [Saucelabs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM to 'SL'. You can also configure py.test to run tests on Saucelabs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to py.test. 
+## **Sauce Labs**
+In case you want to run automated tests using [Sauce Labs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM to 'SL'. You can also configure py.test to run tests on Sauce Labs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to py.test. 
 ```py.test -B chrome -V 50 -M y```. For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
 
 ***
