@@ -1,30 +1,32 @@
-* [**Introduction**](#introduction)
-    1. [**About this document**](#about-this-document)
-    2. [**Overview**](#overview)
-* [**Installation**](#installation)
-* [**Directory Structure of our current templates**](#directory-structure-of-our-current-templates)
-* [**Quick Start Guide**](#quick-start-guide)
-    1. [**Sample Application**](#sample-application)
-    2. [**Usage Example**](#usage-example)
-       * [**How to define the Page Objects**](#how-to-define-the-page-objects)
-       * [**How to write your first test**](#how-to-write-your-first-test)
-       * [**How to locate elements**](#how-to-locate-elements)
-* [**Execution**](#execution)    
-    1. [**How to run tests using pytest**](#how-to-run-tests-using-pytest)
-* [**Integration with Testrail**](#integration-with-testrail)
-* [**Integration with Cloud**](#integration-with-cloud)
-    1. [**Browserstack**](#browserstack)
-    2. [**Saucelabs**](#saucelabs)
-* [**Integration with CI**](#integration-with-ci)
-    1. [**Jenkins**](#jenkins)
-    2. [**CircleCI**](#circleci)  
-* [**Utilities**](#utilities)
-    1. [**Slack Integration**](#slack-integration)
-    2. [**Wrapit**](#wrapit)
-          * [**Screenshot**](#screenshot)
-          * [**Exception Handler**](#exeception-handler)
-    3. [**Secure Shell(SSH)**](#secure-shellssh)
-    4. [**Gmail**](#gmail)
+Table of contents:
+
+* [Introduction](#introduction)
+    1. [About this document](#about-this-document)
+    2. [Overview](#overview)
+* [Installation](#installation)
+* [Directory Structure of our current templates](#directory-structure-of-our-current-templates)
+* [Quick Start Guide](#quick-start-guide)
+    1. [Sample Application](#sample-application)
+    2. [Usage Example](#usage-example)
+       * [How to define the Page Objects](#how-to-define-the-page-objects)
+       * [How to write your first test](#how-to-write-your-first-test)
+       * [How to locate elements](#how-to-locate-elements)
+* [Execution](#execution)    
+    1. [How to run tests using pytest](#how-to-run-tests-using-pytest)
+* [Integration with Testrail](#integration-with-testrail)
+* [Integration with Cloud](#integration-with-cloud)
+    1. [Browserstack](#browserstack)
+    2. [Saucelabs](#saucelabs)
+* [Integration with CI](#integration-with-ci)
+    1. [Jenkins](#jenkins)
+    2. [CircleCI](#circleci)  
+* [Utilities](#utilities)
+    1. [Slack Integration](#slack-integration)
+    2. [Wrapit](#wrapit)
+          * [Screenshot](#screenshot)
+          * [Exception Handler](#exeception-handler)
+    3. [Secure Shell(SSH)](#secure-shellssh)
+    4. [Gmail](#gmail)
 
 ***
 #  **Introduction**
@@ -33,7 +35,6 @@ This document provides step by step guide on components of our automation framew
 
 ## Overview
 A Pythonic GUI and API test automation framework to write Selenium, Appium and API tests in Python using the Page Object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, Email, TestRail, pytest, Browserstack, Saucelabs etc., and helps you get started with QA automation of mobile(Android and iOS) and web applications quickly. Since it is implemented in one of the popular model known as Page object model, it allows writing robust automation scripts that are maintainable. This repository is developed and maintained by Qxf2 Services (https://qxf2.com). 
-
 ***
 # **Installation**
 
@@ -66,7 +67,6 @@ If your setup goes well, you should be able to run a simple test with this comma
 * Firefox: python tests/test_example_form.py -B Firefox
 
 ***
-
 # **Directory structure of our current Templates**
 ```
 Project Root
@@ -118,7 +118,6 @@ our blogs on [Page Object Model](https://qxf2.com/blog/page-object-model-seleniu
 d) **tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. The sample tests in the repository would fill the example form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements can be handled by updating the locators_conf.py without changing the test script.
 
 ***
-
 # **Quick Start Guide**
 
 ##  **Sample Application**
