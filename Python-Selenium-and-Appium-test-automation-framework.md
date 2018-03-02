@@ -14,7 +14,7 @@ Table of contents:
 * [Execution](#execution)    
     1. [How to run tests using pytest](#how-to-run-tests-using-pytest)
 * [Integration with Testrail](#integration-with-testrail)
-* [Integration with Cloud](#integration-with-cloud)
+* [Integration with Cloud Services](#integration-with-cloud-services)
     1. [Browserstack](#browserstack)
     2. [Saucelabs](#saucelabs)
 * [Integration with CI](#integration-with-ci)
@@ -87,7 +87,7 @@ Project Root
 
    |_ utils: All utility modules (email_util,TestRail, ssh_util, BrowserStack, Base Logger, post_test_reports_to_slack) are kept in this folder
    
-   |_ conftest.py
+   |_ conftest.py: Configuration file to add different fixtures used in py.test
 ```
 
 a) **conf** -  All the configurations and credential files are maintained in the .conf file. Each parameter in the conf file is stored as key/value pair. In our framework, we are using conf files for fetching the data and locator values. For example, the details like name, email, phone, and gender are stored in a conf file as shown below.
@@ -181,7 +181,7 @@ import conf.testrail_caseid_conf as testrail_file
 def test_example_form(base_url,browser,browser_version,os_version,os_name,remote_flag,testrail_flag,test_run_id):
     "Run the test"
     try:
-	#Initalize flags expected and actual pass value is used to keep track of the number of passed and failed
+	#Initalize flags expected and actual pass are used to keep track of the number of passed and failed
         expected_pass = 0
         actual_pass = -1
 
@@ -229,7 +229,7 @@ For understanding XPath structure and writing XPath locators, refer to our blog 
 ***
 # **Execution**
 
-## **How to run tests using pytest**
+## **How to run tests**
 
 Below are few sample commands for running tests:
 
@@ -257,7 +257,7 @@ d) ```python tests/test_api_example.py``` (make sure to run sample cars-api avai
 
 # **Integration with Testrail**
 
-Our framework is configured to report the automation test results to TestRail. It needs to know two things to go and update a test case result:
+Our framework is configured to report the automation test results to TestRail. It needs to know two things to update a test case result:
 
 * Test run id
 * Test case id
@@ -265,7 +265,7 @@ Our framework is configured to report the automation test results to TestRail. I
 We have implemented the 'report_to_testrail' method which when called from the test script with test case id and the test run id parameters will records results in TestRail. You can refer to [TestRail – Get your tests organized](https://qxf2.com/blog/testrail-get-your-tests-organized/) and [Reporting automation results to TestRail using Python](https://qxf2.com/blog/reporting-to-testrail-using-python/) for more details.
 ***
 
-# **Integration with Cloud**
+# **Integration with Cloud Services**
 ## **Browserstack** 
 
 To run your automated tests using [Browserstack](https://www.browserstack.com/), you must provide a valid username, access key, and parameter called REMOTE_BROWSER_PLATFROM. These parameters are fetched from the remote_credentials.py configuration file in our framework. You can set REMOTE_BROWSER_PLATFROM to 'BS' to run on Browserstack. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to Browserstack.
@@ -285,7 +285,7 @@ In case you want to run the test in remote, use command line option '-M' in the 
 ```py.test -B chrome -V 50 -P "OS X" -O Yosemite -M y```
 
 ## **Saucelabs**
-To run your automated tests using [Saucelabs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM set to 'SL'. You can also configure py.test to run tests on Saucelabs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to py.test. 
+In case you want to run automated tests using [Saucelabs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM to 'SL'. You can also configure py.test to run tests on Saucelabs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to py.test. 
 ```py.test -B chrome -V 50 -M y```. For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
 
 ***
@@ -303,11 +303,11 @@ To setup Continuous Integration using Jenkins and CircleCI, refer to our blog po
 
 # **Utilities**
 ## **Slack Integration**
-We created a utility script to post the test reports on Slack channel. You can generate Slack incoming webhook URL by referring our blog [Post pytest test results on Slack](https://qxf2.com/blog/post-pytest-test-results-on-slack/) and use the generated incoming webhook URL in the script.
+We created a utility script(post_test_reports_to_slack.py) to post the test reports on Slack channel. You can generate Slack incoming webhook URL by referring our blog [Post pytest test results on Slack](https://qxf2.com/blog/post-pytest-test-results-on-slack/) and use the generated incoming webhook URL in the utility script.
 
 To generate a test report in .txt or .log format, use '> test_report.log' argument in the py.test command:
 
-For Example, To run the test use the command -> ```py.test -v -I Y > pytest_report.log```
+For Example, To run the test use the command -> ```py.test -v -S Y > pytest_report.log```
 
 ## **Wrapit**
 
@@ -326,7 +326,8 @@ def set_name(self,name):
 
 ### **Exeception Handler**
 
-This is a decorator to handle exceptions. We use a wrapper @Wrapit._exceptionHandler before a test method to handle the exception. For Example,
+This is a decorator to capture exceptions. We use a wrapper @Wrapit._exceptionHandler before a test method to handle the exception. The use of this decorator is it throws an exception when an error occurs and prevents tests from failing.
+
 ```
  @Wrapit._exceptionHandler
  def goto_menu_link(self,my_link,expected_url_string=None):
@@ -336,7 +337,7 @@ This is a decorator to handle exceptions. We use a wrapper @Wrapit._exceptionHan
 
 ## **Secure Shell(SSH)**
 
-This Utility script will SSH into a remote server and executes SSH commands. We implemented this using Python [Paramiko](http://docs.paramiko.org/en/2.4/) module. All the parameters are read from the ssh_conf.py configuration file. We are reading the parameters like login credentials, key, commands & file paths etc., To use this script, simply fill these parameter details in the conf file and make a call to this script from your tests as shown below. The output variables stdout and stderr can be used for further processing if needed. 
+As part of automation, you may have to sometimes log in to a remote server and perform certain operations. We have written a utility script which will SSH into a remote server and executes SSH commands. We implemented this using Python [Paramiko](http://docs.paramiko.org/en/2.4/) module. All the parameters are read from the ssh_conf.py configuration file. We are reading the parameters like login credentials, key, commands & file paths etc., To use this script, simply fill these parameter details in the conf file and make a call to this script from your tests as shown below. The output variables stdout and stderr can be used for further processing if needed. 
 
 ```
 #---USAGE EXAMPLES
