@@ -231,7 +231,7 @@ For understanding XPath structure and writing XPath locators, refer to our blog 
 
 ## **How to run tests using pytest**
 
-Below are few options for running tests using py.test
+Below are few sample commands for running tests:
 
 a) ```py.test [options]```
 
@@ -270,7 +270,7 @@ We have implemented the 'report_to_testrail' method which when called from the t
 
 To run your automated tests using [Browserstack](https://www.browserstack.com/), you must provide a valid username, access key, and parameter called REMOTE_BROWSER_PLATFROM. These parameters are fetched from the remote_credentials.py configuration file in our framework. You can set REMOTE_BROWSER_PLATFROM to 'BS' to run on Browserstack. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to Browserstack.
 
-You can configure py.test to run your tests on Browserstack by providing fixtures for command line parameters like the browser, the browser version, the operating system, the operating system version. These fixtures are stored in conftest.py file as shown below.
+We configured py.test to run tests on Browserstack by providing fixtures for command line parameters like the browser, the browser version, the operating system, the operating system version. These fixtures are stored in conftest.py file as shown below.
 
 ```
 @pytest.fixture
@@ -281,7 +281,7 @@ def remote_flag():
 
 You can follow the step by step guide and the detailed code samples given in our post [How to configure py.test to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring py.test to work with Browerstack.
 
-For Eg:- We use command line option '-M' to run tests on the remote. For Example, You can run this test on a different platform (say OS X Yosemite) using a different browser (say Chrome 50) by using the command:
+In case you want to run the test in remote, use command line option '-M' in the py.test. For Example:- If you want to run example test shown above on OS X Yosemite using a Chrome browser use the below command:
 ```py.test -B chrome -V 50 -P "OS X" -O Yosemite -M y```
 
 ## **Saucelabs**
