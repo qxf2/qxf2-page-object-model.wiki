@@ -10,7 +10,7 @@ A Pythonic GUI and API test automation framework to write Selenium, Appium and A
 * [Directory Structure of our current templates](#directory-structure-of-our-current-templates)
 * [GUI Automation Framework Quick Start Guide](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide)
 * [API Automation Quick Start Guide](#api-automation)
-* [APPIUM Automation Quick Start Guide](#appium-automation)
+* [Appium Automation Quick Start Guide](#appium-automation)
 * [Integration with Testrail](#integration-with-testrail)
 * [Integration with Cloud Services](#integration-with-cloud-services)
     1. [BrowserStack](#browserstack)
