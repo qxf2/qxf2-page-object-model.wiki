@@ -57,7 +57,6 @@ If your setup goes well, you should be able to run a simple test with this comma
 
 * Firefox: python tests/test_example_form.py -B Firefox
 
-***
 # **Directory structure of our current Templates**
 ```
 Project Root
@@ -107,5 +106,3 @@ c) **page_objects** - This folder consists of Page Objects that represent a webp
 our blogs on [Page Object Model](https://qxf2.com/blog/page-object-model-selenium-python/) and [Page Object Tutorial](https://qxf2.com/blog/page-object-tutorial/)
 
 d) **tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. The sample tests in the repository would fill the example form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements can be handled by updating the locators_conf.py without changing the test script.
-
-***
