@@ -1,4 +1,4 @@
-To setup Continuous Integration using Jenkins and CircleCI, refer to our blog posts
+To setup Continuous Integration using Jenkins and CircleCI, here are a few links to help you get started.
 
 ## **Jenkins**
 
