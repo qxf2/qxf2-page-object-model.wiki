@@ -24,7 +24,7 @@ A Pythonic GUI and API test automation framework to write Selenium, Appium and A
           * [Screenshot](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
           * [Exception Handler](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
     3. [Secure Shell(SSH)](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
-    4. [Gmail](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
+    4. [Gmail](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#gmail)
 
 
 # **Installation**
