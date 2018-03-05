@@ -8,12 +8,7 @@ A Pythonic GUI and API test automation framework to write Selenium, Appium and A
 
 * [Installation](#installation)
 * [Directory Structure of our current templates](#directory-structure-of-our-current-templates)
-* [GUI Automation Framework Quick Start Guide](#quick-start-guide)
-  1. [Usage Example](#usage-example)
-     * [How to define the Page Objects](#how-to-define-the-page-objects)
-     * [How to write your first test](#how-to-write-your-first-test)
-     * [How to locate elements](#how-to-locate-elements)
-     * [How to run tests](#how-to-run-tests)
+* [GUI Automation Framework Quick Start Guide](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide)
 * [API Automation Quick Start Guide](#api-automation)
 * [APPIUM Automation Quick Start Guide](#appium-automation)
 * [Integration with Testrail](#integration-with-testrail)
