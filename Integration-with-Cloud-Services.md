@@ -21,6 +21,7 @@ def remote_flag():
     "pytest fixture for browserstack/sauce flag"
     return pytest.config.getoption("-M")
 ```
+Everytime pytest sees browser as the test function parameter it executes the pytest fixture which looks if any command line parameter has been provided, if no option is given pytest uses the default option that was mentioned when the option was added.
 
 You can follow the step by step guide and the detailed code samples given in our post [How to configure py.test to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring py.test to work with BrowerStack.
 
