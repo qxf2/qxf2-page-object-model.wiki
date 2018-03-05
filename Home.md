@@ -9,12 +9,12 @@ A Pythonic GUI and API test automation framework to write Selenium, Appium and A
 * [Setup](#setup)
 * [Repository details](#repository-details)
 * [GUI Automation Framework Quick Start Guide](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide)
-  1. Demo Application
-  2. Usage Example
-     * How to define the Page Objects
-     * How to write your first test
-     * How to locate elements
-     * How to run tests
+  1. [Demo Application](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide#demo-application)
+  2. [Usage Example](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide#usage-example)
+     * [How to define the Page Objects](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide#how-to-define-the-page-objects)
+     * [How to write your first test](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide#how-to-write-your-first-test)
+     * [How to locate elements](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide#how-to-locate-elements)
+     * [How to run tests](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide#how-to-run-tests)
 * [Integration with Testrail](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Testrail)
 * [Integration with Cloud Services](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Cloud-Services)
     1. [BrowserStack](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Cloud-Services#browserstack)
