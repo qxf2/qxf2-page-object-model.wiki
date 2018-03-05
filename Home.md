@@ -1,14 +1,17 @@
 
-Welcome! This document provides step by step guide on components of our [Qxf2 Automation Framework](https://github.com/qxf2/qxf2-page-object-model) and provides good usage examples which help you get setup with [Qxf2 Automation Framework](https://github.com/qxf2/qxf2-page-object-model) quickly. This framework is startup-friendly and suitable for early-stage products automation.
+Welcome! This document provides step by step guide on components of our [Qxf2 Automation Framework](https://github.com/qxf2/qxf2-page-object-model) and provides good usage examples which help you get setup with Qxf2 Automation quickly. This framework is startup-friendly and suitable for early-stage products automation.
 
 ## Qxf2 Automation Framework Overview
-A Pythonic GUI and API test automation framework to write Selenium, Appium and API tests in Python using the Page Object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, Email, TestRail, pytest, Browserstack, Saucelabs etc., and helps you get started with QA automation of mobile(Android and iOS) and web applications quickly. Since it is implemented in one of the popular model known as Page object model, it allows writing robust automation scripts that are maintainable. This repository is developed and maintained by Qxf2 Services (https://qxf2.com). 
+A Pythonic GUI and API test automation framework to write Selenium, Appium and API tests in Python using the Page Object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, Email, TestRail, pytest, BrowserStack, Sauce Labs etc., and helps you get started with QA automation of mobile (Android and iOS) and web applications quickly. Since it is implemented in one of the popular model known as Page Object Model, it allows writing robust automation scripts that are maintainable. This repository is developed and maintained by [Qxf2 Services](https://qxf2.com). 
 
 # **Table of Contents**
 
 * [Setup](#setup)
-* [Repository Details](#repository-details)
+* [Repository details](#repository-details)
 * [GUI Automation Framework Quick Start Guide](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide)
+  1. Demo Application
+  2. Usage Example
+     * 
 * [Integration with Testrail](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Testrail)
 * [Integration with Cloud Services](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Cloud-Services)
     1. [BrowserStack](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Cloud-Services#browserstack)
@@ -55,7 +58,7 @@ If your setup goes well, you should be able to run a simple test with this comma
 
 * Firefox: ```python tests/test_example_form.py -B Firefox```
 
-# **Repository Details**
+# **Repository details**
 ```
 Project Root
    
