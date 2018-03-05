@@ -6,7 +6,7 @@ A Pythonic GUI and API test automation framework to write Selenium, Appium and A
 
 # **Table of Contents**
 
-* [Setup Instructions](#setup-instructions)
+* [Setup](#setup)
 * [Directory Structure of our current templates](#directory-structure-of-our-current-templates)
 * [GUI Automation Framework Quick Start Guide](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide)
 * [API Automation Quick Start Guide](#api-automation)
@@ -27,7 +27,7 @@ A Pythonic GUI and API test automation framework to write Selenium, Appium and A
     4. [Gmail](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#gmail)
 
 
-# **Setup Instructions**
+# **Setup**
 
 a) Install Python 2.x
 
