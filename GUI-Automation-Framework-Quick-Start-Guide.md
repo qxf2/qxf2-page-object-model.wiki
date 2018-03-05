@@ -20,7 +20,10 @@ The main web page allows a user to do things:
 * Enable/disable a checkbox
 * Click a button
 * Identify elements without ids
+* Check for form validation messages
+* Check for successful form submit
 * Hover and click
+* Count the number of rows in a table
 * Get the text from a table row 
 * Get text in a cell of a table
 
