@@ -53,9 +53,9 @@ i) [ADVANCED and OPTIONAL] Refer 'utils/ssh_util.py'and update the conf/ssh_conf
 
 If your setup goes well, you should be able to run a simple test with this command:
 
-* Chrome: python tests/test_example_form.py -B Chrome
+* Chrome: ```python tests/test_example_form.py -B Chrome```
 
-* Firefox: python tests/test_example_form.py -B Firefox
+* Firefox: ```python tests/test_example_form.py -B Firefox```
 
 # **Directory structure of our current Templates**
 ```
