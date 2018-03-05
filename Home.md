@@ -19,11 +19,11 @@ A Pythonic GUI and API test automation framework to write Selenium, Appium and A
     1. [Jenkins](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-CI-Tools)
     2. [CircleCI](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-CI-Tools)  
 * [Utilities](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
-    1. [Slack Integration](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
-    2. [Wrapit](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
-          * [Screenshot](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
-          * [Exception Handler](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
-    3. [Secure Shell(SSH)](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
+    1. [Slack Integration](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#slack-integration)
+    2. [Wrapit](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#wrapit)
+          * [Screenshot](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#screenshot)
+          * [Exception Handler](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#exeception-handler)
+    3. [Secure Shell(SSH)](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#secure-shellssh)
     4. [Gmail](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#gmail)
 
 
