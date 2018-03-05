@@ -7,7 +7,7 @@ A Pythonic GUI and API test automation framework to write Selenium, Appium and A
 # **Table of Contents**
 
 * [Setup](#setup)
-* [Directory Structure of our current templates](#directory-structure-of-our-current-templates)
+* [Repository Details](#repository-details)
 * [GUI Automation Framework Quick Start Guide](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide)
 * [API Automation Quick Start Guide](#api-automation)
 * [Appium Automation Quick Start Guide](#appium-automation)
@@ -57,7 +57,7 @@ If your setup goes well, you should be able to run a simple test with this comma
 
 * Firefox: ```python tests/test_example_form.py -B Firefox```
 
-# **Directory structure of our current Templates**
+# **Repository Details**
 ```
 Project Root
    
