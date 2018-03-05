@@ -1,5 +1,5 @@
 # Table of Contents
-* [Sample Application](#sample-application)
+* [Demo Application](#demo-application)
 * [Usage Example](#usage-example)
      * [How to define the Page Objects](#how-to-define-the-page-objects)
      * [How to write your first test](#how-to-write-your-first-test)
@@ -7,7 +7,7 @@
      *  [How to run tests](#how-to-run-tests)
 
 
-##  **Sample Application**
+##  **Demo Application**
 The sample application used for this guide is having two web pages, the main web page having some common HTML elements that you will interact and other is a redirect page. 
 
 * [selenium-tutorial-main](https://qxf2.com/selenium-tutorial-main)
