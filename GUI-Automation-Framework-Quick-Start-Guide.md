@@ -115,8 +115,6 @@ class Form_Object:
 For understanding XPath structure and writing XPath locators, refer to our blog [Getting started with xpaths](https://qxf2.com/blog/getting-started-with-xpaths/)
 
 ***
-# **Execution**
-
 ## **How to run tests**
 
 Below are few sample commands for running tests:
