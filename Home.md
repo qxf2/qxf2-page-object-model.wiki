@@ -5,7 +5,7 @@ A Pythonic GUI and API test automation framework to write Selenium, Appium and A
 
 # **Table of Contents**
 
-* [Installation](#https://github.com/qxf2/qxf2-page-object-model/wiki/Installation)
+* [Installation](https://github.com/qxf2/qxf2-page-object-model/wiki/Installation)
 * [Directory Structure of our current templates](#directory-structure-of-our-current-templates)
 * [Quick Start Guide](#quick-start-guide)
     1. [Sample Application](#sample-application)
