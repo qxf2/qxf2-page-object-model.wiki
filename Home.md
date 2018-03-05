@@ -18,13 +18,13 @@ A Pythonic GUI and API test automation framework to write Selenium, Appium and A
 * [Integration with CI Tools](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-CI-Tools)
     1. [Jenkins](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-CI-Tools)
     2. [CircleCI](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-CI-Tools)  
-* [Utilities](#utilities)
-    1. [Slack Integration](#slack-integration)
-    2. [Wrapit](#wrapit)
-          * [Screenshot](#screenshot)
-          * [Exception Handler](#exeception-handler)
-    3. [Secure Shell(SSH)](#secure-shellssh)
-    4. [Gmail](#gmail)
+* [Utilities](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
+    1. [Slack Integration](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
+    2. [Wrapit](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
+          * [Screenshot](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
+          * [Exception Handler](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
+    3. [Secure Shell(SSH)](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
+    4. [Gmail](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
 
 
 # **Installation**
@@ -108,129 +108,4 @@ our blogs on [Page Object Model](https://qxf2.com/blog/page-object-model-seleniu
 
 d) **tests** - This folder consists of sample test scripts to validate the workflow in the web application. The test is very easy to read and need not be modified in case of any underlying changes to individual pages. The sample tests in the repository would fill the example form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Any change to the page elements can be handled by updating the locators_conf.py without changing the test script.
 
-
-# **Integration with Testrail**
-
-Our framework is configured to report the automation test results to TestRail. It needs to know two things to update a test case result:
-
-* Test run id
-* Test case id
-
-We have implemented the 'report_to_testrail' method which when called from the test script with test case id and the test run id parameters will records results in TestRail. You can refer to [TestRail – Get your tests organized](https://qxf2.com/blog/testrail-get-your-tests-organized/) and [Reporting automation results to TestRail using Python](https://qxf2.com/blog/reporting-to-testrail-using-python/) for more details.
 ***
-
-# **Integration with Cloud Services**
-## **BrowserStack** 
-
-To run your automated tests using [BrowserStack](https://www.browserstack.com/), you must provide a valid username, access key, and parameter called REMOTE_BROWSER_PLATFROM. These parameters are fetched from the remote_credentials.py configuration file in our framework. You can set REMOTE_BROWSER_PLATFROM to 'BS' to run on BrowserStack. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to BrowserStack.
-
-We configured py.test to run tests on BrowserStack by providing fixtures for command line parameters like the browser, the browser version, the operating system, the operating system version. These fixtures are stored in conftest.py file as shown below.
-
-```
-@pytest.fixture
-def remote_flag():
-    "pytest fixture for browserstack/sauce flag"
-    return pytest.config.getoption("-M")
-```
-
-You can follow the step by step guide and the detailed code samples given in our post [How to configure py.test to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring py.test to work with BrowerStack.
-
-In case you want to run the test in remote, use command line option '-M' in the py.test. For Example:- If you want to run example test shown above on OS X Yosemite using a Chrome browser use the below command:
-```py.test -B chrome -V 50 -P "OS X" -O Yosemite -M y```
-
-## **Sauce Labs**
-In case you want to run automated tests using [Sauce Labs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM to 'SL'. You can also configure py.test to run tests on Sauce Labs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to py.test. 
-```py.test -B chrome -V 50 -M y```. For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
-
-***
-# **Integration with CI**
-
-To setup Continuous Integration using Jenkins and CircleCI, refer to our blog posts
-## **Jenkins**
-* [Get started with Jenkins](https://qxf2.com/blog/get-started-with-jenkins/)
-* [Python unit test integration with Jenkins](https://qxf2.com/blog/jenkins-python/)
-* [Bitbucket integration with Jenkins](https://qxf2.com/blog/blog-post-on-how-to-connect-bitbucket-with-jenkins/)
-## **CircleCI**
-* [Get started with CircleCI](https://qxf2.com/blog/get-started-with-circleci/)
-* [CircleCI nightly automation](https://qxf2.com/blog/circleci-nightly-automation/)
-***
-
-# **Utilities**
-## **Slack Integration**
-We created a utility script(post_test_reports_to_slack.py) to post the test reports on Slack channel. You can generate Slack incoming webhook URL by referring our blog [Post pytest test results on Slack](https://qxf2.com/blog/post-pytest-test-results-on-slack/) and use the generated incoming webhook URL in the utility script.
-
-To generate a test report in .txt or .log format, use '> test_report.log' argument in the py.test command:
-
-For Example, To run the test use the command -> ```py.test -v -S Y > pytest_report.log```
-
-## **Wrapit**
-
-Wrappers to hold decorator functions like exception handler, screenshot etc.,
-
-### **Screenshot**
-
-Our framework uses a decorator to take screenshots. These decorators are called before every method in Page Objects. A screenshot folder is created for every test script inside the parent screenshot directory. We use a wrapper @Wrapit._screenshot before a test method to take screenshots. The below code sets the name in the text field predefined with the decorator. 
-
-```
-@Wrapit._screenshot
-def set_name(self,name):
-   "Set the name on the form"
-    result_flag = self.set_text(self.name_field,name)
-```
-
-### **Exeception Handler**
-
-This is a decorator to capture exceptions. We use a wrapper @Wrapit._exceptionHandler before a test method to handle the exception. The use of this decorator is it throws an exception when an error occurs and prevents tests from failing.
-
-```
- @Wrapit._exceptionHandler
- def goto_menu_link(self,my_link,expected_url_string=None):
-     "Navigate to a link: Hover + Click or just Click"
-      split_link = my_link.split('>')
-```
-
-## **Secure Shell(SSH)**
-
-As part of automation, you may have to sometimes log in to a remote server and perform certain operations. We have written a utility script which will SSH into a remote server and executes SSH commands. We implemented this using Python [Paramiko](http://docs.paramiko.org/en/2.4/) module. All the parameters are read from the ssh_conf.py configuration file. We are reading the parameters like login credentials, key, commands & file paths etc., To use this script, simply fill these parameter details in the conf file and make a call to this script from your tests as shown below. The output variables stdout and stderr can be used for further processing if needed. 
-
-```
-#---USAGE EXAMPLES
-if __name__=='__main__':
-    print "Start of %s"%__file__
-     
-    #Initialize the ssh object
-    ssh_obj = Ssh_Util()
-
-    #Sample code to execute commands
-    if ssh_obj.execute_command(ssh_obj.commands) is True:
-        print "Commands executed successfully\n"
-    else:
-        print "Unable to execute the commands"
-```
-
-For more details, you can refer to our detail guide "SSH using python Paramiko" for more information. 
-
-## **Gmail**
-
-A simple IMAP util is used to interact with IMAP servers. You can connect to your IMAP host, login to the email, fetch latest messages in the inbox, search for a subject and return the latest unique ids of the emails, fetch the email body for a given uid etc., All the parameters needed for this script are maintained in gmail_conf.py file. 
-
-```
-#---EXAMPLE USAGE---
-if __name__=='__main__':
-    #Fetching conf details from the conf file
-    imap_host = conf_file.imaphost
-    username = conf_file.gmail_user
-    password = conf_file.gmail_app_password
-
-    #Initialize the email object
-    email_obj = Email_Util()
-
-    #Connect to the IMAP host
-    email_obj.connect(imap_host)
-    
-    #Login
-    if email_obj.login(username,password):
-        print "PASS: Successfully logged in."
-    else:
-        print "FAIL: Failed to login"
-```
