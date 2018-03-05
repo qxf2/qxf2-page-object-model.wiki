@@ -1,4 +1,4 @@
-# **Integration with Cloud Services**
+
 ## **BrowserStack** 
 
 To run your automated tests using [BrowserStack](https://www.browserstack.com/), you must provide a valid username, access key, and parameter called REMOTE_BROWSER_PLATFROM. These parameters are fetched from the remote_credentials.py configuration file in our framework. You can set REMOTE_BROWSER_PLATFROM to 'BS' to run on BrowserStack. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to BrowserStack.
