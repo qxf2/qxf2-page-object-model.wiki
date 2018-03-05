@@ -1,4 +1,3 @@
-# Python Selenium and Appium test automation framework
 
 Welcome to the qxf2-page-object-model wiki! This document provides step by step guide on components of our automation framework and provides good usage examples which help you get setup with Qxf2 automation framework quickly. This framework is startup-friendly and suitable for early-stage products automation.
 
