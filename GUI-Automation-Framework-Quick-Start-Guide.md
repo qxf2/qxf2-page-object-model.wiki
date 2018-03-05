@@ -4,8 +4,7 @@
      * [How to define the Page Objects](#how-to-define-the-page-objects)
      * [How to write your first test](#how-to-write-your-first-test)
      * [How to locate elements](#how-to-locate-elements)
-     *  [How to run tests](#how-to-run-tests)
-
+     * [How to run tests](#how-to-run-tests)
 
 ##  **Demo Application**
 The sample application used for this guide is having two web pages, the main web page having some common HTML elements that you will interact and other is a redirect page. 
@@ -35,8 +34,7 @@ We are going to explain about Page Objects with a very simple test case. You can
 
 Our sample tests(test_example_form.py) would fill the example form in the selenium-tutorial-main page and get redirected to the selenium-tutorial-redirect page when the form is submitted. Each page of the application to be tested is treated like an Object which has the variables (xpaths) and methods (actions that can be performed on that particular page). 
 
-### **How to define the Page Objects**
-
+## **How to define the Page Objects**
 The selenium-tutorial-main web page consists of a header, footer, form and table objects. The header and footer objects are common across both the pages. The form and table objects are specific to the webpage. 
 
 We have created Page Objects for the following:
@@ -57,7 +55,8 @@ from table_object import Table_Object
 
 * ```tutorial_redirect_page.py``` models the Page Object for the selenium-tutorial-redirect page.
 
-### **How to write your first test**
+## **How to write your first test**
+
 Here is the sample test script for setting the name in the Name field of the example form.
 ```
 #The import statements import: standard Python modules,conf,credential files
@@ -114,7 +113,6 @@ class Form_Object:
 
 For understanding XPath structure and writing XPath locators, refer to our blog [Getting started with xpaths](https://qxf2.com/blog/getting-started-with-xpaths/)
 
-***
 ## **How to run tests**
 
 Below are few sample commands for running tests:
@@ -139,6 +137,5 @@ c) ```python tests/test_example_form.py -B Chrome``` (to run against chrome)
 
 d) ```python tests/test_api_example.py``` (make sure to run sample cars-api available at qxf2/cars-api repository before api test run)
 
-***
 
 
