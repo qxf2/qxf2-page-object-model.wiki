@@ -1,7 +1,7 @@
 
 ## **BrowserStack** 
 
-To run your automated tests using [BrowserStack](https://www.browserstack.com/), you must provide a valid username, access key, and parameter called REMOTE_BROWSER_PLATFROM. These parameters are fetched from the remote_credentials.py configuration file in our framework. You can set REMOTE_BROWSER_PLATFROM to 'BS' to run on BrowserStack. Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to BrowserStack.
+To run your automated tests using [BrowserStack](https://www.browserstack.com/), you must provide a valid username, access key, and parameter called REMOTE_BROWSER_PLATFROM. These parameters are fetched from the remote_credentials.py configuration file in our framework. You can set REMOTE_BROWSER_PLATFROM to 'BS' to run on BrowserStack as shown below. 
 
 ```
 #Set REMOTE_BROWSER_PLATFROM TO BS TO RUN ON BROWSERSTACK else
@@ -11,6 +11,7 @@ REMOTE_BROWSER_PLATFORM = "BS"
 USERNAME = "Add your BrowserStack/Sauce Labs username"
 ACCESS_KEY = "Add BrowserStack/Sauce Labs accesskey"
 ```
+Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to BrowserStack.
 
 We configured py.test to run tests on BrowserStack by providing fixtures for command line parameters like the browser, the browser version, the operating system, the operating system version. These fixtures are stored in conftest.py file as shown below.
 
