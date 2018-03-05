@@ -1,3 +1,5 @@
+# Python Selenium and Appium test automation framework
+
 Welcome to the qxf2-page-object-model wiki! This document provides step by step guide on components of our automation framework and provides good usage examples which help you get setup with Qxf2 automation framework quickly. This framework is startup-friendly and suitable for early-stage products automation.
 
 ## Overview
@@ -8,13 +10,14 @@ A Pythonic GUI and API test automation framework to write Selenium, Appium and A
 * [Installation](https://github.com/qxf2/qxf2-page-object-model/wiki/Installation)
 * [Directory Structure of our current templates](#directory-structure-of-our-current-templates)
 * [Quick Start Guide](#quick-start-guide)
-    1. [Sample Application](#sample-application)
-    2. [Usage Example](#usage-example)
-       * [How to define the Page Objects](#how-to-define-the-page-objects)
-       * [How to write your first test](#how-to-write-your-first-test)
-       * [How to locate elements](#how-to-locate-elements)
-* [Execution](#execution)    
-    1. [How to run tests](#how-to-run-tests)
+    *  [GUI Automation](#gui-automation)
+       1. [Usage Example](#usage-example)
+          * [How to define the Page Objects](#how-to-define-the-page-objects)
+          * [How to write your first test](#how-to-write-your-first-test)
+          * [How to locate elements](#how-to-locate-elements)
+          * [How to run tests](#how-to-run-tests)
+    *  [API Automation](#api-automation)
+    *  [APPIUM Automation](#appium-automation)
 * [Integration with Testrail](#integration-with-testrail)
 * [Integration with Cloud Services](#integration-with-cloud-services)
     1. [BrowserStack](#browserstack)
