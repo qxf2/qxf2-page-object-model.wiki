@@ -110,3 +110,24 @@ if __name__=='__main__':
     else:
         print "Data mismatch between the actual and expected csv files"    
 ```
+
+## **Compare Excel files**
+
+A util to compare two excel files. This script uses openxl module and contains methods to compare the actual and expected excel files. It gives information about the row and column mismatch is any.
+```
+#---USAGE EXAMPLES
+if __name__=='__main__':
+    print "Start of %s"%__file__
+    # Enter the path details of the xl files here
+    file1 = 'Add path to the first xl file'
+    file2 = 'Add path to the second xl file'
+  
+    #Initialize the excel object
+    xl_obj = Excel_Compare()
+
+    #Sample code to compare excel files
+    if xl_obj.is_equal(file1,file2) is True:
+        print "Data matched in both the excel files\n"
+    else:
+        print "Data mismatch between the actual and expected excel files"
+```
