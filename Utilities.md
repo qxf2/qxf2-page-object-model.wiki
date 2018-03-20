@@ -4,7 +4,7 @@
    1.  [Screenshot](#screenshot)
    2.  [Exception Handler](#exeception-handler)
 *  [Secure Shell(SSH)](#secure-shellssh)
-*  [Compare CSV files](#compare-CSV-files)
+*  [Compare CSV files](#compare-csv-files)
 *  [Compare Excel files](#compare-excel-files)
 *  [Gmail](#gmail)
 
