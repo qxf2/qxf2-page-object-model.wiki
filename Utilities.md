@@ -4,6 +4,8 @@
    1.  [Screenshot](#screenshot)
    2.  [Exception Handler](#exeception-handler)
 *  [Secure Shell(SSH)](#secure-shellssh)
+*  [Compare CSV files](#compare-CSV-files)
+*  [Compare Excel files](#compare-excel-files)
 *  [Gmail](#gmail)
 
 
@@ -85,4 +87,26 @@ if __name__=='__main__':
         print "PASS: Successfully logged in."
     else:
         print "FAIL: Failed to login"
+```
+
+## **Compare CSV files**
+
+A util to compare two CSV files. This script contains methods to compare the actual and expected CSV files. It compares the row count and gives the mismatched data details.
+```
+#---USAGE EXAMPLES
+if __name__=='__main__':
+    print "Start of %s"%__file__
+
+    #Fill in the file1 and file2 paths
+    file1 = 'Add path for the first file here'
+    file2 = 'Add path for the second file here'
+    
+    #Initialize the csv object
+    csv_obj = Csv_Compare()
+
+    #Sample code to compare csv files
+    if csv_obj.is_equal(file1,file2) is True:
+        print "Data matched in both the csv files\n"
+    else:
+        print "Data mismatch between the actual and expected csv files"    
 ```
