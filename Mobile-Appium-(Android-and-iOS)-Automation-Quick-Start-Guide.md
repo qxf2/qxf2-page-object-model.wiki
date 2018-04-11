@@ -1,8 +1,8 @@
 # Table of Contents
 * [Sample Android Application](#Sample-application)
 * [Usage Example](#usage-example)
-     * 
-     * 
+     * Get setup with appium
+     * Write your first mobile appium test
      * [How to locate elements](#how-to-locate-elements)
      * [How to run tests](#how-to-run-tests)
 
