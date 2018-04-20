@@ -88,3 +88,18 @@ def test_mobile_bitcoin_price(mobile_os_name, mobile_os_version, device_name, ap
 
     assert expected_pass == actual_pass
 
+##  **How to locate elements**
+We use XPath selector for locating the web elements and store the locator information in the locators_conf.py file. In the Page Object bitcoin_main_page.py, we are fetching the locators and setting the corresponding values in the click_on_price_button method.
+```
+bitcoin_main_page.py
+
+import conf.locators_conf as locators
+
+class Bitcoin_Main_Page(Mobile_Base_Page):
+    "Page object bitcoin main page."
+
+    #Locators of the mobile page elements.
+    bitcoin_real_time_price_button = locators.bitcoin_real_time_price_button
+ 
+```
+For a detailed understanding on how to identify elements for a mobile app, refer to our blog on [Ways to identify UI elements in mobile apps ](https://qxf2.com/blog/identify-ui-elements-mobile-apps/)
