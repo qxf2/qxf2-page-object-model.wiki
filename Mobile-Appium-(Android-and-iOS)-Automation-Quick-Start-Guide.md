@@ -16,8 +16,8 @@ The QXf2 POM framework uses [appium](http://appium.io/) to run the mobile tests.
 
 ##  **Get setup with appium**
 You can refer to the below links to get setup with appium on an Android and iOS device
-     * [Get started with mobile automation: Appium & Python](https://qxf2.com/blog/appium-mobile-automation/)
-     * [Get Set Test an iOS app using Appium and Python](https://qxf2.com/blog/get-set-test-an-ios-app-using-appium-and-python/)
+* [Get started with mobile automation: Appium & Python](https://qxf2.com/blog/appium-mobile-automation/)
+* [Get Set Test an iOS app using Appium and Python](https://qxf2.com/blog/get-set-test-an-ios-app-using-appium-and-python/)
 
 ##  **Write your first mobile appium test**
 Here is the sample test script for writing a test for the Bitcoin app we discussed earlier.
@@ -107,6 +107,7 @@ For a detailed understanding of how to identify elements for a mobile app, refer
 ##  **How to run tests**
 
 a) pytest --h
+```
   -B BROWSER, --browser=BROWSER
                         Browser. Valid options are firefox, ie and chrome
   -U URL, --app_url=URL
@@ -141,7 +142,7 @@ a) pytest --h
                         Email pytest report: Y or N
   -D APP_NAME, --app_name=APP_NAME
                         Enter application name to be uploaded.Ex:Bitcoin
-
+```
 b) pytest tests/test_mobile_bitcoin_price.py (can also be used to run the test with default option test)
 
 c) pytest tests/test_mobile_bitcoin_price.py -H 8.0 -I "Google Nexus" (to run test in Google Nexus, Android version 8)
