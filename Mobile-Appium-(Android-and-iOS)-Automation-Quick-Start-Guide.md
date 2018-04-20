@@ -106,7 +106,7 @@ For a detailed understanding of how to identify elements for a mobile app, refer
 
 ##  **How to run tests**
 
-a) pytest --h
+a) Use __pytest --h__ to check all the pytest options which can be used to run the test
 ```
   -B BROWSER, --browser=BROWSER
                         Browser. Valid options are firefox, ie and chrome
@@ -143,6 +143,6 @@ a) pytest --h
   -D APP_NAME, --app_name=APP_NAME
                         Enter application name to be uploaded.Ex:Bitcoin
 ```
-b) pytest tests/test_mobile_bitcoin_price.py (can also be used to run the test with default option test)
+b) Make sure you have the Appium and Android emulator running. __pytest tests/test_mobile_bitcoin_price.py__ (can be used to run the test with default options)
 
-c) pytest tests/test_mobile_bitcoin_price.py -H 8.0 -I "Google Nexus" (to run test in Google Nexus, Android version 8)
+c) Make sure you have the Appium and Android emulator running. __pytest tests/test_mobile_bitcoin_price.py -H 8.0 -I "Google Nexus"__ (to run test in Google Nexus, Android version 8)
