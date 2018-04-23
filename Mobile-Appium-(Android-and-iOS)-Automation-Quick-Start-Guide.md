@@ -12,7 +12,7 @@ The sample application used for this guide is a [Bitcoin Info app](https://play.
 There is a main page which allows a user to link to subpages like Bitcoin Info, Real Time Price of Bitcoin and some more helpful subpages.
 
 ##  **Usage Example**
-The QXf2 POM framework uses [appium](http://appium.io/) to run the mobile tests. Appium is an open source test automation framework for use with native, hybrid and mobile web apps. It drives iOS, Android, and Windows apps using the WebDriver protocol. To get setup with appium and run your tests you need to do the following things
+The Qxf2 POM framework uses [appium](http://appium.io/) to run the mobile tests. Appium is an open source test automation framework for use with native, hybrid and mobile web apps. It drives iOS, Android, and Windows apps using the WebDriver protocol. To get setup with appium and run your tests you need to do the following things
 
 ##  **Get setup with appium**
 You can refer to the below links to get setup with appium on an Android and iOS device
@@ -90,9 +90,9 @@ def test_mobile_bitcoin_price(mobile_os_name, mobile_os_version, device_name, ap
 ```
 ##  **How to locate elements**
 We use XPath selector for locating the web elements and store the locator information in the locators_conf.py file. In the Page Object bitcoin_main_page.py, we are fetching the locators and setting the corresponding values in the click_on_price_button method.
-```
-bitcoin_main_page.py
 
+_**bitcoin_main_page.py**_
+```
 import conf.locators_conf as locators
 
 class Bitcoin_Main_Page(Mobile_Base_Page):
