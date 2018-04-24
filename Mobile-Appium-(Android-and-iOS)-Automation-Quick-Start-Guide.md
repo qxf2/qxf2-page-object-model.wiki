@@ -19,6 +19,8 @@ You can refer to the below links to get setup with appium on an Android and iOS 
 * [Get started with mobile automation: Appium & Python](https://qxf2.com/blog/appium-mobile-automation/)
 * [Get Set Test an iOS app using Appium and Python](https://qxf2.com/blog/get-set-test-an-ios-app-using-appium-and-python/)
 
+You can also refer to the above blog to learn how to set up emulators on an Android and iOS device.
+
 ##  **Write your first mobile appium test**
 Here is the sample test script for writing a test for the Bitcoin app we discussed earlier.
 ```
@@ -104,9 +106,9 @@ For a detailed understanding of how to identify elements for a mobile app, refer
 
 ##  **How to run tests**
 
-a) Make sure you have the Appium and Android emulator running. __pytest tests/test_mobile_bitcoin_price.py__ (can be used to run the test with default options)
+a) Make sure you have the Appium and Android or iOS emulator running. __pytest tests/test_mobile_bitcoin_price.py__ (can be used to run the test with default options)
 
-b) Make sure you have the Appium and Android emulator running. __pytest tests/test_mobile_bitcoin_price.py -H 8.0 -I "Google Nexus"__ (to run test in Google Nexus, Android version 8 emulator)
+b) Make sure you have the Appium and Android or iOS emulator running. __pytest tests/test_mobile_bitcoin_price.py -H 8.0 -I "Google Nexus"__ (to run test in Google Nexus, Android version 8 emulator)
 
 c) Use __pytest --h__ to check all the pytest options which can be used to run the test. Listed below are some options requied to run mobile tests.
 ```
