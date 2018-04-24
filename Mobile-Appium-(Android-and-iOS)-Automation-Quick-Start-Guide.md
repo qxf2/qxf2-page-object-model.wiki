@@ -108,7 +108,7 @@ a) Make sure you have the Appium and Android emulator running. __pytest tests/te
 
 b) Make sure you have the Appium and Android emulator running. __pytest tests/test_mobile_bitcoin_price.py -H 8.0 -I "Google Nexus"__ (to run test in Google Nexus, Android version 8 emulator)
 
-c) Use __pytest --h__ to check all the pytest options which can be used to run the test
+c) Use __pytest --h__ to check all the pytest options which can be used to run the test. Listed below are some options requied to run mobile tests.
 ```
   -M REMOTE_FLAG, --remote_flag=REMOTE_FLAG
                         Run the test in Browserstack/Sauce Lab: Y or N
