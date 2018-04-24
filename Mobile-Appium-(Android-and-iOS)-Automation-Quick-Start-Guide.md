@@ -104,26 +104,14 @@ For a detailed understanding of how to identify elements for a mobile app, refer
 
 ##  **How to run tests**
 
-a) Use __pytest --h__ to check all the pytest options which can be used to run the test
+a) Make sure you have the Appium and Android emulator running. __pytest tests/test_mobile_bitcoin_price.py__ (can be used to run the test with default options)
+
+b) Make sure you have the Appium and Android emulator running. __pytest tests/test_mobile_bitcoin_price.py -H 8.0 -I "Google Nexus"__ (to run test in Google Nexus, Android version 8 emulator)
+
+c) Use __pytest --h__ to check all the pytest options which can be used to run the test
 ```
-  -B BROWSER, --browser=BROWSER
-                        Browser. Valid options are firefox, ie and chrome
-  -U URL, --app_url=URL
-                        The url of the application
-  -X TESTRAIL_FLAG, --testrail_flag=TESTRAIL_FLAG
-                        Y or N. 'Y' if you want to report to TestRail
-  -R TEST_RUN_ID, --test_run_id=TEST_RUN_ID
-                        The test run id in TestRail
   -M REMOTE_FLAG, --remote_flag=REMOTE_FLAG
                         Run the test in Browserstack/Sauce Lab: Y or N
-  -O OS_VERSION, --os_version=OS_VERSION
-                        The operating system: xp, 7
-  -V BROWSER_VERSION, --ver=BROWSER_VERSION
-                        The version of the browser: a whole number
-  -P OS_NAME, --os_name=OS_NAME
-                        The operating system: Windows 7, Linux
-  -S SLACK_FLAG, --slack_flag=SLACK_FLAG
-                        Post the test report on slack channel: Y or N
   -G MOBILE_OS_NAME, --mobile_os_name=MOBILE_OS_NAME
                         Enter operating system of mobile. Ex: Android, iOS
   -H MOBILE_OS_VERSION, --mobile_os_version=MOBILE_OS_VERSION
@@ -136,11 +124,6 @@ a) Use __pytest --h__ to check all the pytest options which can be used to run t
                         Enter name of app activity. Ex: .MainActivity
   -Q DEVICE_FLAG, --device_flag=DEVICE_FLAG
                         Enter Y or N. 'Y' if you want to run the test on device. 'N' if you want to run the test on emulator.
-  --email_pytest_report=EMAIL_PYTEST_REPORT
-                        Email pytest report: Y or N
   -D APP_NAME, --app_name=APP_NAME
                         Enter application name to be uploaded.Ex:Bitcoin
 ```
-b) Make sure you have the Appium and Android emulator running. __pytest tests/test_mobile_bitcoin_price.py__ (can be used to run the test with default options)
-
-c) Make sure you have the Appium and Android emulator running. __pytest tests/test_mobile_bitcoin_price.py -H 8.0 -I "Google Nexus"__ (to run test in Google Nexus, Android version 8 emulator)
