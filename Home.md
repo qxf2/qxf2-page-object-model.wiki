@@ -1,5 +1,7 @@
 
-Welcome! This document provides step by step guide on components of our [Qxf2 Automation Framework](https://github.com/qxf2/qxf2-page-object-model) and provides good usage examples which help you get setup with QA Automation quickly. This framework is startup-friendly and suitable for early-stage products automation.
+ Welcome! This is a Pythonic  Web, Mobile and API automation framework that helps you write robust tests quickly right from the start. Which means you save time and money that would be spent developing and maintaining a test automation framework.
+
+This document provides step by step guide on components of our framework along with good usage examples to help you get setup with QA automation quickly. This framework is startup-friendly and suitable for early-stage products.
 
 ## Qxf2 Automation Framework Overview
 A Pythonic GUI and API test automation framework to write Selenium, Appium and API tests in Python using the Page Object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, Email, TestRail, pytest, BrowserStack, Sauce Labs etc., and helps you get started with QA automation of mobile (Android and iOS) and web applications quickly. Since it is implemented in one of the popular model known as Page Object Model, it allows writing robust automation scripts that are maintainable. This repository is developed and maintained by [Qxf2 Services](https://qxf2.com). 
