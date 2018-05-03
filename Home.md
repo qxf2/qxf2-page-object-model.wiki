@@ -2,9 +2,7 @@
  Welcome! This is a **Pythonic web, mobile and API automation framework** that helps you write robust tests quickly right from the start. Which means you save time and money that would be spent developing and maintaining a test automation framework.
 
 This framework is based on the page object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, Email, TestRail, pytest, BrowserStack, Sauce Labs etc., and helps you get started with QA automation of mobile (Android and iOS) and web applications quickly. This repository is developed and maintained by [Qxf2 Services](https://qxf2.com).
-
-This document provides step by step guide on components of our framework along with good usage examples to help you get setup with QA automation quickly. This framework is startup-friendly and suitable for early-stage products.  
-
+  
 # **Table of Contents**
 
 * [Setup](#setup)
