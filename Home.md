@@ -1,5 +1,5 @@
 
- Welcome! This is a **Pythonic Web, Mobile and API automation framework** that helps you write robust tests quickly right from the start. Which means you save time and money that would be spent developing and maintaining a test automation framework.
+ Welcome! This is a **Pythonic web, mobile and API automation framework** that helps you write robust tests quickly right from the start. Which means you save time and money that would be spent developing and maintaining a test automation framework.
 
 This document provides step by step guide on components of our framework along with good usage examples to help you get setup with QA automation quickly. This framework is startup-friendly and suitable for early-stage products.
 
