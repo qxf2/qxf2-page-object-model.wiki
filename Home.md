@@ -3,7 +3,7 @@
 
 This framework is based on the page object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, Email, TestRail, pytest, BrowserStack, Sauce Labs etc., and helps you get started with QA automation of mobile (Android and iOS) and web applications quickly. This repository is developed and maintained by [Qxf2 Services](https://qxf2.com).
   
-# **Table of Contents**
+# **Table of contents**
 
 * [Setup](#setup)
 * [Repository details](#repository-details)
