@@ -1,4 +1,4 @@
-# Table of Contents
+# Table of contents
 *  [Slack Integration](#slack-integration)
 *  [Wrapit](#wrapit)
    1.  [Screenshot](#screenshot)
