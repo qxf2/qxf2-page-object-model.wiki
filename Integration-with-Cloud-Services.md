@@ -1,3 +1,4 @@
+BrowserStack and Sauce Labs are the most popular cloud service providers for running Selenium and Appium tests. Our framework integrates with both. 
 
 ## **BrowserStack** 
 
