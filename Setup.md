@@ -2,7 +2,8 @@ The setup for our open-sourced Python test automation framework is fairly simple
 
 The setup has four parts:
 
-Prerequisites
-Setup for GUI/Selenium automation
-Setup for Mobile/Appium automation
-Setup for API automation
+1. Prerequisites
+2. Setup for GUI/Selenium automation
+3. Setup for Mobile/Appium automation
+4. Setup for API automation
+
