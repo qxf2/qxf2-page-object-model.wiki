@@ -1,5 +1,5 @@
 
-## **Integrate Python test automation framework with BrowserStack** 
+## **BrowserStack** 
 
 To run your automated tests using [BrowserStack](https://www.browserstack.com/), you must provide a valid username, access key, and parameter called REMOTE_BROWSER_PLATFROM. These parameters are fetched from the remote_credentials.py configuration file in our framework. You can set REMOTE_BROWSER_PLATFROM to 'BS' to run on BrowserStack as shown below. 
 
@@ -28,7 +28,7 @@ You can follow the step by step guide and the detailed code samples given in our
 In case you want to run the test in remote, use command line option '-M' in the py.test. For Example:- If you want to run example test shown above on OS X Yosemite using a Chrome browser use the below command:
 ```py.test -B chrome -V 50 -P "OS X" -O Yosemite -M y```
 
-## **Integrate Python test automation framework with Sauce Labs**
+## **Sauce Labs**
 
 In case you want to run automated tests using [Sauce Labs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM to 'SL'. You can also configure py.test to run tests on Sauce Labs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to py.test. 
 ```py.test -B chrome -V 50 -M y```. For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
