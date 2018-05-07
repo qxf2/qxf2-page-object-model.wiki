@@ -14,7 +14,7 @@ This framework is based on the page object pattern. It comes with many useful th
      * [How to write your first test](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide#how-to-write-your-first-test)
      * [How to locate elements](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide#how-to-locate-elements)
      * [How to run tests](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide#how-to-run-tests)
-* [Integration with Testrail](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-TestRail-using-Python)
+* [Integration with TestRail using Python](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-TestRail-using-Python)
 * [Integration with Cloud Services](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Cloud-Services)
     1. [BrowserStack](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Cloud-Services#browserstack)
     2. [Sauce Labs](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Cloud-Services#sauce-labs)
