@@ -5,7 +5,7 @@ This framework is based on the page object pattern. It comes with many useful th
   
 # **Table of contents**
 
-* [Setup](#setup)
+* [Setup](https://github.com/qxf2/qxf2-page-object-model/wiki/Setup)
 * [Repository details](#repository-details)
 * [GUI Automation Framework Quick Start Guide](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide)
   1. [Demo Application](https://github.com/qxf2/qxf2-page-object-model/wiki/GUI-Automation-Framework-Quick-Start-Guide#demo-application)
