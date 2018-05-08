@@ -12,5 +12,11 @@ For API Automation Framework, we have written a sample API application called ca
 API testing is a type of software testing that involves testing application programming interfaces (APIs) directly and as part of integration testing to determine if they meet expectations for functionality, reliability, performance, and security. Since APIs lack a GUI, API testing is performed at the message layer.To get setup with API and run your tests you need to do the following things.
 
 ##  **Get setup with API**
+You can refer to the below link to get setup with API testing.
+
+https://qxf2.com/blog/easily-maintainable-api-test-automation-framework/
+
+##  **Write your first API test**
+
 
 
