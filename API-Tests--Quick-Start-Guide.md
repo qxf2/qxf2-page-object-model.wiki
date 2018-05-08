@@ -16,7 +16,19 @@ You can refer to the below link to get setup with API testing.
 
 https://qxf2.com/blog/easily-maintainable-api-test-automation-framework/
 
+For more information related to API testing, you can refer to the links below:
+
+https://qxf2.com/blog/api-testing-developer-tools/
+https://qxf2.com/blog/api-testing-python-mechanize/
+
 ##  **Write your first API test**
+Here is the sample test script for writing a test for the Cars app we discussed earlier.
+```
+"""
+API test mentioned here is test_api_example.py.
+
+
+
 
 
 
