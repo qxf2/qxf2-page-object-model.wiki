@@ -31,7 +31,7 @@ API Test Cases to Player-Interface pattern based Framework will do the following
     # Test Case to fetch all registered cars list 
     # Test Case to fetch all registered car count
     # Test Case to check validation error for the given invalid authentication details
-    # Test Case to delete one of the cars from the list and fetch the car list again
+    # Test Case to delete newly added car from the list and fetch the car list again
     # Display the details
 """
 
@@ -172,6 +172,19 @@ def test_api_example(api_url='http://127.0.0.1:5000'):
 
 if __name__ == '__main__':
     test_api_example()
+
+
+##  **How to run tests**
+
+ Follow below steps to run test_api_example test:
+
+ 1. Get Cars API code from repo https://github.com/qxf2/cars-api using command "git clone https://github.com/qxf2/cars-api.git"
+
+ 2. Install Flask using command "pip install flask"
+
+ 3. Run cars-app server using command "python cars-api/cars_app.py"
+
+ 4. Run test_api_example now using command "pytest -k api -s"
 
 
 
