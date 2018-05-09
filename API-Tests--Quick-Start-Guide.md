@@ -25,7 +25,14 @@ https://qxf2.com/blog/api-testing-python-mechanize/
 Here is the sample test script for writing a test for the Cars app we discussed earlier.
 ```
 """
-API test mentioned here is test_api_example.py.
+API Test Cases to Player-Interface pattern based Framework will do the following:
+    # Test Case for Adding new car details
+    # Test Case to check the registration of the new car
+    # Test Case to fetch all registered cars list 
+    # Test Case to fetch all registered car count
+    # Test Case to check validation error for the given invalid authentication details
+    # Test Case to delete one of the cars from the list and fetch the car list again
+
 
 
 
