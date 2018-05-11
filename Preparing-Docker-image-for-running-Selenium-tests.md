@@ -1,14 +1,14 @@
 The following guide assumes minimal working knowledge of Docker.
 
 1. [Creating the Dockerfile](#creating-the-dockerfile)
-2. Building the Docker image
+2. [Building the Docker image](#building-the-docker-image)
 3. Running the Docker Container
 4. Images at Docker Hub
 
 
 ## **Creating the Dockerfile**
 
-We have created a Dockerfile. This file will instruct Docker to:
+We have created a Dockerfile and placed it in the Root directory. This file will instruct Docker to:
 
 1. Pull ubuntu 16.04 base image from Docker Hub.
 2. Install essential developer tools.
@@ -18,5 +18,21 @@ We have created a Dockerfile. This file will instruct Docker to:
 
 
 ## **Building the Docker image**
-
  
+Run the following command from root directory to build an image with the chrome version you want from the Dockerfile 
+
+`docker build -t python-selenium-chrome --build-arg CHROME_DRIVER_VERSION=2.28 --build-arg CHROME_VERSION=57.0.2987.133 -f Dockerfile .`
+
+or
+
+`docker build -t python-selenium-chrome --build-arg CHROME_DRIVER_VERSION=latest --build-arg CHROME_VERSION=latest -f Dockerfile .`
+
+Run the following command from root directory to build an image with the firefox version you want from the Dockerfile 
+
+`docker build -t python-selenium-firefox--build-arg GECKODRIVER_VERSION=0.19.0 --build-arg FIREFOX_VERSION=59.0.2 -f Dockerfile .`
+
+or
+
+`docker build -t python-selenium-firefox--build-arg GECKODRIVER_VERSION=latest --build-arg FIREFOX_VERSION=latest -f Dockerfile .`
+
+
