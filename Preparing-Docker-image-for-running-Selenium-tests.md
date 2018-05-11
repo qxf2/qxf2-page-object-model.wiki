@@ -3,7 +3,7 @@ The following guide assumes minimal working knowledge of [Docker](https://www.do
 1. [Creating the Dockerfile](#creating-the-dockerfile)
 2. [Building the Docker image](#building-the-docker-image)
 3. [Running the Docker Container](#running-the-docker-container)
-4. [Running python based selenium tests](#running-python-based-selenium-tests)
+4. [Running python based Selenium tests](#running-python-based-selenium-tests)
 
 ## **Creating the Dockerfile**
 
@@ -58,7 +58,7 @@ Xvfb :20 -screen 0 1366x768x16 &
 pip install selenium
 ```
 
-3. Use any Linux editor you like and add your test inside the container. You can also use the sample Selenium code (selenium_sample.py) given below. This selenium test visits Qxf2 Services website and prints the title.
+3. Use any Linux editor you like and add your test inside the container. You can also use the sample Selenium code (selenium_sample.py) given below. This test visits Qxf2 Services website and prints the title.
 
 ```
 # contents of selenium_sample.py
@@ -70,7 +70,7 @@ print driver.title
 driver.quit()
 ```
 
-4. Run the selenium test using the following command:
+4. Run the test using the following command:
 ```
 python selenium_sample.py
 ```
