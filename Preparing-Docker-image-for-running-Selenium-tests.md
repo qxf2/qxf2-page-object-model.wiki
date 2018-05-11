@@ -60,10 +60,10 @@ Xvfb :20 -screen 0 1366x768x16 &`
 `# contents of selenium_sample.py
 from selenium import webdriver`
  
-`driver = webdriver.Chrome()
-driver.get("http://www.qxf2.com")
-print driver.title
-driver.quit()`
+`driver = webdriver.Chrome()`
+`driver.get("http://www.qxf2.com")`
+`print driver.title`
+`driver.quit()`
 
 4. Run the selenium test using the following command:
 
