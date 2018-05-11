@@ -57,12 +57,15 @@ Xvfb :20 -screen 0 1366x768x16 &`
 
 3.Use any Linux editor you like and add your test inside the container. You can also use the sample Selenium code (selenium_sample.py) given below. This selenium test visits Qxf2 Services website and prints the title.
 
-`# contents of selenium_sample.py
+```
+# contents of selenium_sample.py
 from selenium import webdriver
+
 driver = webdriver.Chrome()
 driver.get("http://www.qxf2.com")
 print driver.title
-driver.quit()`
+driver.quit()
+```
 
 4. Run the selenium test using the following command:
 
