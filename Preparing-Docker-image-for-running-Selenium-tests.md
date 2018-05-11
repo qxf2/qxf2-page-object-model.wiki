@@ -38,7 +38,9 @@ or
 
 Now we'll spin up a container based on the image created. Run below command to create a Docker container.
 
-```docker run -it python-selenium-chrome "/bin/bash"```
+```
+docker run -it python-selenium-chrome "/bin/bash"
+```
 
 ## **Running python based selenium tests**
 
