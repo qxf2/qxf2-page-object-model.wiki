@@ -3,6 +3,7 @@ The following guide assumes minimal working knowledge of Docker.
 1. [Creating the Dockerfile](#creating-the-dockerfile)
 2. [Building the Docker image](#building-the-docker-image)
 3. [Running the Docker Container](#running-the-docker-container)
+4. Running python based selenium tests
 4. Images at Docker Hub
 
 
@@ -41,6 +42,32 @@ Now we'll spin up a container based on the image created. Run below command to c
 
 `docker run -it python-selenium-chrome "/bin/bash"`
 
+## **Running python based selenium tests**
+
+The images that we created are capable of running any Python-based Selenium tests. To run the Selenium tests using this image, you need do the following 
+
+1. Export display and enable Xvfb using following 2 commands:
+
+`export DISPLAY=:20
+Xvfb :20 -screen 0 1366x768x16 &`
+
+2. Install Selenium using pip
+
+`pip install selenium`
+
+3.Use any Linux editor you like and add your test inside the container. You can also use the sample Selenium code (selenium_sample.py) given below. This selenium test visits Qxf2 Services website and prints the title.
+
+`# contents of selenium_sample.py
+from selenium import webdriver
+ 
+driver = webdriver.Chrome()
+driver.get("http://www.qxf2.com")
+print driver.title
+driver.quit()`
+
+4. Run the selenium test using the following command:
+
+`python selenium_sample.py`
 
 
 
