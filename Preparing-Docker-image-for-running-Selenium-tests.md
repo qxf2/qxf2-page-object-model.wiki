@@ -4,8 +4,6 @@ The following guide assumes minimal working knowledge of Docker.
 2. [Building the Docker image](#building-the-docker-image)
 3. [Running the Docker Container](#running-the-docker-container)
 4. [Running python based selenium tests](#running-python-based-selenium-tests)
-4. Images at Docker Hub
-
 
 ## **Creating the Dockerfile**
 
