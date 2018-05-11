@@ -68,6 +68,3 @@ driver.quit()
 4. Run the selenium test using the following command:
 
 `python selenium_sample.py`
-
-
-
