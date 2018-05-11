@@ -38,7 +38,7 @@ or
 
 Now we'll spin up a container based on the image created. Run below command to create a Docker container.
 
-`docker run -it python-selenium-chrome "/bin/bash"`
+```docker run -it python-selenium-chrome "/bin/bash"```
 
 ## **Running python based selenium tests**
 
@@ -46,12 +46,12 @@ The images that we created are capable of running any Python-based Selenium test
 
 1. Export display and enable Xvfb using following 2 commands:
 
-`export DISPLAY=:20
-Xvfb :20 -screen 0 1366x768x16 &`
+```export DISPLAY=:20
+Xvfb :20 -screen 0 1366x768x16 &```
 
 2. Install Selenium using pip
 
-`pip install selenium`
+```pip install selenium```
 
 3.Use any Linux editor you like and add your test inside the container. You can also use the sample Selenium code (selenium_sample.py) given below. This selenium test visits Qxf2 Services website and prints the title.
 
