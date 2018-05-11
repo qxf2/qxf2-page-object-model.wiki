@@ -35,4 +35,6 @@ or
 
 `docker build -t python-selenium-firefox--build-arg GECKODRIVER_VERSION=latest --build-arg FIREFOX_VERSION=latest -f Dockerfile .`
 
+## **Running the Docker Container**
+
 
