@@ -1,9 +1,9 @@
 The following guide assumes minimal working knowledge of Docker.
 
-Creating the Dockerfile
-Building the Docker image
-Running the Docker Container
-Images at Docker Hub
+1. Creating the Dockerfile
+2. Building the Docker image
+3. Running the Docker Container
+4. Images at Docker Hub
 
 Creating the Dockerfile
 
