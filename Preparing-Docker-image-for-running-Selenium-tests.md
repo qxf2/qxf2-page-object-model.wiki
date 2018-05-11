@@ -1,4 +1,4 @@
-The following guide assumes minimal working knowledge of Docker.
+The following guide assumes minimal working knowledge of [Docker](https://www.docker.com/). 
 
 1. [Creating the Dockerfile](#creating-the-dockerfile)
 2. [Building the Docker image](#building-the-docker-image)
