@@ -8,6 +8,15 @@ The following guide assumes minimal working knowledge of Docker.
 
 ## **Creating the Dockerfile**
 
-We have created 
+We have created a Dockerfile. This file will instruct Docker to:
+
+1. Pull ubuntu 16.04 base image from Docker Hub.
+2. Install essential developer tools.
+3. Install user specified chrome version and chrome driver version
+4. Install user specified firefox version and Geckodriver version
+5. Install Python 2.7 and Python Pip
+
+
+## **Building the Docker image**
 
  
