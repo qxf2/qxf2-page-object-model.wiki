@@ -2,7 +2,7 @@ The following guide assumes minimal working knowledge of Docker.
 
 1. [Creating the Dockerfile](#creating-the-dockerfile)
 2. [Building the Docker image](#building-the-docker-image)
-3. Running the Docker Container
+3. [Running the Docker Container](#running-the-docker-container)
 4. Images at Docker Hub
 
 
@@ -36,5 +36,11 @@ or
 `docker build -t python-selenium-firefox--build-arg GECKODRIVER_VERSION=latest --build-arg FIREFOX_VERSION=latest -f Dockerfile .`
 
 ## **Running the Docker Container**
+
+Now we'll spin up a container based on the image created. Run below command to create a Docker container.
+
+`docker run -it python-selenium-chrome "/bin/bash"`
+
+
 
 
