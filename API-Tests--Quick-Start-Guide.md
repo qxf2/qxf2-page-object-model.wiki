@@ -27,11 +27,7 @@ Here is the sample test script for writing a test for the Cars app we discussed 
 API Test Cases to Player-Interface pattern based Framework will do the following:
     # Test Case for Adding new car details
     # Test Case to check the registration of the new car
-    # Test Case to fetch all registered cars list 
-    # Test Case to fetch all registered car count
-    # Test Case to check validation error for the given invalid authentication details
-    # Test Case to delete newly added car from the list and fetch the car list again
-    # Display the details
+
 """
 
 import os,sys,time
@@ -122,13 +118,8 @@ if __name__ == '__main__':
 
  Follow below steps to run test_api_example test:
 
- 1. Get Cars API code from repo https://github.com/qxf2/cars-api using command "git clone https://github.com/qxf2/cars-api.git"
-
- 2. Install Flask using command "pip install flask"
-
- 3. Run cars-app server using command "python cars-api/cars_app.py"
-
- 4. Run test_api_example now using command "pytest -k api -s"
+ 1. Start the cars application using command "python cars-api/cars_app.py"
+ 2. Run the test script "pytest -k api -s"
 
 
 
