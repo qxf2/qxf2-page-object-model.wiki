@@ -9,15 +9,14 @@
 For API Automation Framework, we have written a sample API application called cars_app.py using Python Flask and created Python based automation tests. In our cars_app.py application we have features related to car details, registration and users.
 
 ##  **Usage Example**
-API testing is a type of software testing that involves testing application programming interfaces (APIs) directly and as part of integration testing to determine if they meet expectations for functionality, reliability, performance, and security. Since APIs lack a GUI, API testing is performed at the message layer.To get setup with API and run your tests you need to do the following things.
+API automation offers a sweet spot between unit testing and GUI automation. Most web applications these days have RESTful interfaces - lending themselves nicely to API automation. At Qxf2, we use the API automation to perform a lot of the test setup activities. API automation is fast, robust and much easier to maintain than GUI automation.
+To get setup with API and run your tests you need to do the following things.
 
 ##  **Get setup with API**
-You can refer to the below link to get setup with API testing.
-
-https://qxf2.com/blog/easily-maintainable-api-test-automation-framework/
+Install Flask using command "pip install flask"
 
 For more information related to API testing, you can refer to the links below:
-
+https://qxf2.com/blog/easily-maintainable-api-test-automation-framework/
 https://qxf2.com/blog/api-testing-developer-tools/
 https://qxf2.com/blog/api-testing-python-mechanize/
 
@@ -58,19 +57,13 @@ def test_api_example(api_url='http://127.0.0.1:5000'):
 
         # add cars
         car_details = conf.car_details
-        try:
-            result_flag = test_obj.add_car(car_details=car_details,
-                                           auth_details=auth_details)
-            test_obj.log_result(result_flag,
-                                positive='Successfully added new car with details %s' % car_details,
-                                negative='Could not add new car with details %s' % car_details)
-        except:
-            print '''\033[1;32m \n test_api_example.py URL Open Exception: Looks like you are trying to run the test_api_example without running Cars API Server.
-                \n Follow below steps to run test_api_example test:
-                \n 1. Get Cars API code from repo https://github.com/qxf2/cars-api using command "git clone https://github.com/qxf2/cars-api.git"
-                \n 2. Install Flask using command "pip install flask"
-                \n 3. Run cars-app server using command "python cars-api/cars_app.py"
-                \n 4. Run test_api_example now using command "pytest -k api -s" \n \033[1;m'''
+
+        result_flag = test_obj.add_car(car_details=car_details,
+                                       auth_details=auth_details)
+        test_obj.log_result(result_flag,
+                            positive='Successfully added new car with details %s' % car_details,
+                            negative='Could not add new car with details %s' % car_details)
+        
         
         # Get Cars and verify if new car is added
         result_flag = test_obj.get_cars(auth_details)
@@ -109,54 +102,6 @@ def test_api_example(api_url='http://127.0.0.1:5000'):
                             positive='Successfully registered new car %s with customer details %s' % (new_car, customer_details),
                             negative='Couldnt register new car %s with cutomer details %s' % (new_car, customer_details))
 
-        # Get Registered cars and check count
-        result_flag = test_obj.get_registered_cars(auth_details)
-        result_flag = test_obj.verify_registration_count(expected_count=1,
-                                                         auth_details=auth_details)
-        test_obj.log_result(result_flag,
-                            positive='Registered count matches expected value',
-                            negative='Registered car count doesnt match expected value')
-
-        # Remove newly added car
-        result_flag = test_obj.remove_car(auth_details=auth_details,
-                                          car_name=update_car_name)
-        test_obj.log_result(result_flag,
-                            positive='Successfully deleted car %s' % update_car,
-                            negative='Could not delete car %s ' % update_car)
-
-        # validate if car is deleted
-        result_flag = test_obj.verify_car_count(expected_count=4,
-                                                auth_details=auth_details)
-        test_obj.log_result(result_flag,
-                            positive='Total car count matches expected count after deleting one car',
-                            negative='Total car count doesnt match expected count after deleting one car')
-
-        # Deleting registered car
-        test_obj.delete_registered_car(auth_details)
-
-        # test for validation http error 403
-        result = test_obj.check_validation_error(auth_details)
-        test_obj.log_result(not result['result_flag'],
-                            positive=result['msg'],
-                            negative=result['msg'])
-
-        # test for validation http error 401 when no authentication
-        auth_details = None
-        result = test_obj.check_validation_error(auth_details)
-        test_obj.log_result(not result['result_flag'],
-                            positive=result['msg'],
-                            negative=result['msg'])
-
-        # test for validation http error 401 for invalid authentication
-        # set invalid authentication details
-        username = conf.invalid_user_name
-        password = conf.invalid_password
-        auth_details = test_obj.set_auth_details(username, password)
-        result = test_obj.check_validation_error(auth_details)
-        test_obj.log_result(not result['result_flag'],
-                            positive=result['msg'],
-                            negative=result['msg'])
-        
         # write out test summary
         expected_pass = test_obj.total
         actual_pass = test_obj.passed
@@ -168,8 +113,7 @@ def test_api_example(api_url='http://127.0.0.1:5000'):
 
     # Assertion
     assert expected_pass == actual_pass
-
-
+        
 if __name__ == '__main__':
     test_api_example()
 ```
