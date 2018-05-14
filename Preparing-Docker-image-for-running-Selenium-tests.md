@@ -1,4 +1,4 @@
-The following guide assumes minimal working knowledge of [Docker](https://www.docker.com/). 
+The following guide contains instructions on how to create a Dockerfile, build a image, run selenium tests on a Docker container. This guide assumes minimal working knowledge of [Docker](https://www.docker.com/). 
 
 1. [Creating the Dockerfile](#creating-the-dockerfile)
 2. [Building the Docker image](#building-the-docker-image)
