@@ -15,9 +15,11 @@ To get setup with API and run your tests you need to do the following things.
 ##  **Get set with API test framework**
 To be ready with API test Framework, follow the steps as below:
 
-1.Get Cars API code from repo https://github.com/qxf2/cars-api. This can be achieved with command as below:
+1.Get Cars API code from repository https://github.com/qxf2/cars-api. This can be achieved with command as below:
 "git clone https://github.com/qxf2/cars-api.git"
+
 2.Install Flask (web framework)using command "pip install flask"
+
 3.Before running the tests, Cars app server should be run in the background with command:"python cars-api/cars_app.py".
 
 
