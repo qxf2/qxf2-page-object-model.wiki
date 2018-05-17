@@ -6,10 +6,10 @@
      * [How to run tests](#how-to-run-tests)
 
 ##  **Sample API Application**
-For Player-Interface layer based API Automation Framework, we have written a [sample API application](https://github.com/qxf2/cars-api) called cars_app.py using Python Flask and created Python based automation tests. In our cars_app.py application we have features related to car details, registration and users.API automation framework is object-oriented based and easier to maintain. The app is based on layer system. Framework has API tests, API Player, API Interface, API Endpoints, and Mechanize levels.
+For Player-Interface layer based API Automation Framework, we have written a [sample API application](https://github.com/qxf2/cars-api) called cars_app.py using Python Flask. In cars_app.py application we have features related to getting car details, adding cars, updating cars, removing cars, register cars, filter cars etc. We can make the required REST (GET, POST, PUT, DELETE) API calls to use the features. The app is based on layer system. The framework has API tests, API Player, API Interface, API Endpoints, and Mechanize levels.
 
 ##  **Usage Example**
-API automation offers a sweet spot between unit testing and GUI automation. Most web applications these days have RESTful interfaces - lending themselves nicely to API automation. At Qxf2, we use the API automation to perform a lot of the test setup activities. API automation is fast, robust and much easier to maintain than GUI automation.
+API automation offers a sweet spot between unit testing and GUI automation. Most web applications these days have RESTful interfaces - lending themselves nicely to API automation. At Qxf2, we use the API automation to perform a lot of the test setup activities. API automation is fast, robust and much easier to maintain than GUI automation. The API automation framework is based on object-oriented approach and easier to maintain. 
 To get setup with API and run your tests you need to do the following things.
 
 ##  **Get setup with API**
@@ -27,7 +27,6 @@ Here is the sample test script for writing a test for the Cars app we discussed 
 API Test Cases to Player-Interface pattern based Framework will do the following:
     # Test Case for Adding new car details
     # Test Case to check the registration of the new car
-
 """
 
 import os,sys,time
