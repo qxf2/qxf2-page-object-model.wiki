@@ -1,18 +1,18 @@
 # Table of Contents
 * [Sample API Application](#Sample-application)
 * [Usage Example](#usage-example)
-     * [Get setup with API ](#get-setup-with-api)
+     * [Get set with API test framework ](#Get set with API test framework)
      * [Write your first api test ](#write-your-first-api-test)
      * [How to run tests](#how-to-run-tests)
 
 ##  **Sample API Application**
-For Player-Interface layer based API Automation Framework, we have written a [sample API application](https://github.com/qxf2/cars-api) called cars_app.py using Python Flask. In cars_app.py application we have features related to getting car details, adding cars, updating cars, removing cars, register cars, filter cars etc. We can make the required REST (GET, POST, PUT, DELETE) API calls to use the features. The app is based on layer system. The framework has API tests, API Player, API Interface, API Endpoints, and Mechanize levels.
+For Player-Interface layer based API Automation Framework, we have written a [sample API application](https://github.com/qxf2/cars-api) called cars_app.py using Python Flask. In cars_app.py application we have features related to getting car details, adding cars, updating cars, removing cars, register cars, filter cars etc. We can make the required REST (GET, POST, PUT, DELETE) API calls to use the features. 
 
 ##  **Usage Example**
 API automation offers a sweet spot between unit testing and GUI automation. Most web applications these days have RESTful interfaces - lending themselves nicely to API automation. At Qxf2, we use the API automation to perform a lot of the test setup activities. API automation is fast, robust and much easier to maintain than GUI automation. The API automation framework is based on object-oriented approach and easier to maintain. 
 To get setup with API and run your tests you need to do the following things.
 
-##  **Get setup with API**
+##  **Get set with API test framework**
 Install Flask using command "pip install flask"
 
 For more information related to API testing, you can refer to the links below:
