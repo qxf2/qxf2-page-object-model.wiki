@@ -17,7 +17,7 @@ To get ready with API test Framework, follow the steps as below:
 
 1. Get Cars API code from repository https://github.com/qxf2/cars-api. This can be achieved with command as below:
 "git clone https://github.com/qxf2/cars-api.git"
-2. Install Flask (web framework)using command "pip install flask"
+2. Install Flask (web framework) as it is needed to run our cars-api web server using command "pip install flask"
 3. Before running the tests, Cars app server should be run in the background with command:"python cars-api/cars_app.py".
 
 
@@ -32,7 +32,7 @@ Here is the sample test script for writing a test for the Cars app we discussed 
 """
 API Test Cases to Player-Interface pattern based Framework will do the following:
     # Test Case for Adding new car details
-    # Test Case to check the registration of the new car
+    # Test Case to Update newly added car details
 """
 
 import os,sys,time
@@ -66,15 +66,7 @@ def test_api_example(api_url='http://127.0.0.1:5000'):
                             negative='Could not add new car with details %s' % car_details)
         
         
-        # Get Cars and verify if new car is added
-        result_flag = test_obj.get_cars(auth_details)
-        result_flag = test_obj.verify_car_count(expected_count=5,
-                                                auth_details=auth_details)
-        test_obj.log_result(result_flag,
-                            positive='Total car count matches expected count',
-                            negative='Total car count doesnt match expected count')
-
-        # Update car
+         # Update car
         update_car = conf.update_car
         update_car_name = conf.car_name_2
         result_flag = test_obj.update_car(auth_details=auth_details,
@@ -84,24 +76,6 @@ def test_api_example(api_url='http://127.0.0.1:5000'):
                             positive='Successfully updated car : %s' % update_car_name,
                             negative='Couldnt update car :%s' % update_car_name)
 
-        # Get one car details
-        new_car = conf.car_name_1
-        brand = conf.brand
-        result_flag = test_obj.get_car(auth_details=auth_details,
-                                       car_name=new_car,
-                                       brand=brand)
-        test_obj.log_result(result_flag,
-                            positive='Successfully fetched car details of car : %s' % new_car,
-                            negative='Couldnt fetch car details of car :%s' % new_car)
-
-        # Register car
-        customer_details = conf.customer_details
-        result_flag = test_obj.register_car(auth_details=auth_details,
-                                            car_name=new_car,
-                                            brand=brand)
-        test_obj.log_result(result_flag,
-                            positive='Successfully registered new car %s with customer details %s' % (new_car, customer_details),
-                            negative='Couldnt register new car %s with cutomer details %s' % (new_car, customer_details))
 
         # write out test summary
         expected_pass = test_obj.total
@@ -123,7 +97,7 @@ if __name__ == '__main__':
 
  Follow below steps to run test_api_example test:
 
- 1. Start the cars application using command "python cars-api/cars_app.py"
+ 1. Start the cars application using command "python cars-api/cars_app.py". 
  2. Run the test script "pytest -k api -s"
 
 
