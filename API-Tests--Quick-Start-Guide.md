@@ -1,7 +1,7 @@
 # Table of Contents
 * [Sample API Application](#Sample-application)
 * [Usage Example](#usage-example)
-     * [Write your first api test ](#write-your-first-api-test)
+     * [Get set with API test framework ](#get-set-with-api-test-framework)
      * [Write your first api test ](#write-your-first-api-test)
      * [How to run tests](#how-to-run-tests)
 
