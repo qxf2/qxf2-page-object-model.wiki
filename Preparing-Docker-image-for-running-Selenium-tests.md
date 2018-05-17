@@ -28,11 +28,11 @@ or
 
 Run the following command from root directory to build an image with the firefox version you want from the Dockerfile 
 
-`docker build -t python-selenium-firefox--build-arg GECKODRIVER_VERSION=0.19.0 --build-arg FIREFOX_VERSION=59.0.2 -f Dockerfile .`
+`docker build -t python-selenium-firefox --build-arg GECKODRIVER_VERSION=0.19.0 --build-arg FIREFOX_VERSION=59.0.2 -f Dockerfile .`
 
 or
 
-`docker build -t python-selenium-firefox--build-arg GECKODRIVER_VERSION=latest --build-arg FIREFOX_VERSION=latest -f Dockerfile .`
+`docker build -t python-selenium-firefox --build-arg GECKODRIVER_VERSION=latest --build-arg FIREFOX_VERSION=latest -f Dockerfile .`
 
 ## **Running the Docker Container**
 
