@@ -46,7 +46,7 @@ def test_api_example(api_url='http://127.0.0.1:5000'):
     
     try:
 
-        # Create test object
+        # Create a test object
         test_obj = API_Player(url=api_url)
         expected_pass = 0
         actual_pass = -1
@@ -66,7 +66,7 @@ def test_api_example(api_url='http://127.0.0.1:5000'):
                             negative='Could not add new car with details %s' % car_details)
         
         
-         # Update car
+        # Update car
         update_car = conf.update_car
         update_car_name = conf.car_name_2
         result_flag = test_obj.update_car(auth_details=auth_details,
