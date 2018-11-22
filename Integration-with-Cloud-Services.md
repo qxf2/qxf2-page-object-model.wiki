@@ -22,14 +22,14 @@ def remote_flag():
     "pytest fixture for browserstack/sauce flag"
     return pytest.config.getoption("-M")
 ```
-Everytime pytest sees browser as the test function parameter it executes the pytest fixture which looks if any command line parameter has been provided, if no option is given pytest uses the default option that was mentioned when the option was added.
+Every time pytest sees the browser as the test function parameter it executes the pytest fixture which looks if any command line parameter has been provided if no option is given pytest uses the default option that was mentioned when the option was added.
 
 You can follow the step by step guide and the detailed code samples given in our post [How to configure py.test to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring py.test to work with BrowerStack.
 
 In case you want to run the test in remote, use command line option '-M' in the py.test. For Example:- If you want to run example test shown above on OS X Yosemite using a Chrome browser use the below command:
-```py.test -B chrome -V 50 -P "OS X" -O Yosemite -M y```
+```py -m py.test -B chrome -V 50 -P "OS X" -O Yosemite -M y```
 
 ## **Sauce Labs**
 
 In case you want to run automated tests using [Sauce Labs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM to 'SL'. You can also configure py.test to run tests on Sauce Labs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to py.test. 
-```py.test -B chrome -V 50 -M y```. For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
+```py -m py.test -B chrome -V 50 -M y```. For more details, refer our blog posts Running Selenium automation using Sauce Labs: [Part 1](https://qxf2.com/blog/sauce-labs-part/),[Part 2](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-2/) and [Part 3](https://qxf2.com/blog/running-selenium-automation-using-sauce-labs-part-3/)
