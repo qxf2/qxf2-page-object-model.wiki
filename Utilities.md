@@ -84,9 +84,9 @@ if __name__=='__main__':
     
     #Login
     if email_obj.login(username,password):
-        print "PASS: Successfully logged in."
+        print ("PASS: Successfully logged in.")
     else:
-        print "FAIL: Failed to login"
+        print ("FAIL: Failed to login")
 ```
 
 ## **Compare CSV files**
@@ -95,7 +95,7 @@ A util to compare two CSV files. This script contains methods to compare the act
 ```
 #---USAGE EXAMPLES
 if __name__=='__main__':
-    print "Start of %s"%__file__
+    print ("Start of %s"%__file__)
 
     #Fill in the file1 and file2 paths
     file1 = 'Add path for the first file here'
@@ -106,9 +106,9 @@ if __name__=='__main__':
 
     #Sample code to compare csv files
     if csv_obj.is_equal(file1,file2) is True:
-        print "Data matched in both the csv files\n"
+        print ("Data matched in both the csv files\n")
     else:
-        print "Data mismatch between the actual and expected csv files"    
+        print ("Data mismatch between the actual and expected csv files")  
 ```
 
 ## **Compare Excel files**
@@ -117,7 +117,7 @@ A util to compare two excel files. This script uses openxl module and contains m
 ```
 #---USAGE EXAMPLES
 if __name__=='__main__':
-    print "Start of %s"%__file__
+    print ("Start of %s"%__file__)
     # Enter the path details of the xl files here
     file1 = 'Add path to the first xl file'
     file2 = 'Add path to the second xl file'
@@ -127,7 +127,7 @@ if __name__=='__main__':
 
     #Sample code to compare excel files
     if xl_obj.is_equal(file1,file2) is True:
-        print "Data matched in both the excel files\n"
+        print ("Data matched in both the excel files\n")
     else:
-        print "Data mismatch between the actual and expected excel files"
+        print ("Data mismatch between the actual and expected excel files")
 ```
