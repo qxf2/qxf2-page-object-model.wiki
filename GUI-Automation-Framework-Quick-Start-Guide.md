@@ -68,7 +68,7 @@ from utils.Option_Parser import Option_Parser
 import conf.example_form_conf as conf
 import conf.testrail_caseid_conf as testrail_file
 
-def test_example_form(base_url,browser,browser_version,os_version,os_name,remote_flag,testrail_flag,test_run_id):
+def test_example_form(base_url,browser,browser_version,os_version,os_name,remote_flag,testrail_flag,tesults_flag, test_run_id,remote_project_name,remote_build_name):
     "Run the test"
     try:
 	#Initalize flags expected and actual pass are used to keep track of the number of passed and failed
@@ -93,9 +93,9 @@ def test_example_form(base_url,browser,browser_version,os_version,os_name,remote
         test_obj.log_result(result_flag,
                             positive="Name was successfully set to: %s\n"%name,
                             negative="Failed to set name: %s \nOn url: %s\n"%(name,test_obj.get_current_url()))
-     except Exception,e:
-        print "Exception when trying to run test:%s"%__file__
-        print "Python says:%s"%str(e)
+     except Exception as e:
+        print ("Exception when trying to run test:%s"%__file__)
+        print ("Python says:%s"%str(e))
     assert expected_pass == actual_pass
 ```
 
@@ -138,7 +138,7 @@ b) ```python tests/test_example_form.py``` (can also be used to run standalone t
 
 c) ```python tests/test_example_form.py -B Chrome``` (to run against chrome)
 
-d) ```python tests/test_api_example.py``` (make sure to run sample cars-api available at qxf2/cars-api repository before api test run)
+d) ```python tests/test_api_example.py``` 
 
 
 
