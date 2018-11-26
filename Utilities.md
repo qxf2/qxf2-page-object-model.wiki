@@ -15,7 +15,7 @@ We created a utility script(post_test_reports_to_slack.py) to post the test repo
 
 To generate a test report in .txt or .log format, use '> test_report.log' argument in the py.test command:
 
-For Example, To run the test use the command -> ```py.test -v -S Y > pytest_report.log```
+For Example, To run the test use the command -> ```pytest -m -v -S Y > pytest_report.log```
 
 ## **Wrapit**
 
