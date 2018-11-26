@@ -50,16 +50,16 @@ As part of automation, you may have to sometimes log in to a remote server and p
 ```
 #---USAGE EXAMPLES
 if __name__=='__main__':
-    print "Start of %s"%__file__
+    print("Start of %s"%__file__)
      
     #Initialize the ssh object
     ssh_obj = Ssh_Util()
 
     #Sample code to execute commands
     if ssh_obj.execute_command(ssh_obj.commands) is True:
-        print "Commands executed successfully\n"
+        print("Commands executed successfully\n")
     else:
-        print "Unable to execute the commands"
+        print ("Unable to execute the commands")
 ```
 
 For more details, you can refer to our detail guide "SSH using python Paramiko" for more information. 
