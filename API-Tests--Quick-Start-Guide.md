@@ -98,7 +98,7 @@ if __name__ == '__main__':
  Follow below steps to run test_api_example test:
 
  1. Start the cars application using command "python cars-api/cars_app.py". 
- 2. Run the test script "py -m pytest -k api -s"
+ 2. Run the test script "python -m pytest -k api -s"
 
 
 
