@@ -33,9 +33,9 @@ a) Get setup with your browser driver. If you don't know how to, please try:
 
 __If your setup goes well__, you should be to run a simple test with this command:
 
-1. Chrome: `py -m pytest -k example_form -B Chrome` 
+1. Chrome: `python -m pytest -k example_form -B Chrome` 
 
-2. Firefox: `py -m pytest -k example_form -B Firefox`
+2. Firefox: `python -m pytest -k example_form -B Firefox`
 
 __Optional steps__ for integrating with third-party tools: 
 
@@ -60,7 +60,7 @@ d) [Install the appium Python client library](https://pypi.python.org/pypi/Appiu
 pip install Appium-Python-Client
 
 __If your setup goes well__, you should be to run a simple mobile test with this command after starting the Appium and Android emulator:
-`py -m pytest -k mobile_bitcoin_price -H $Emulator_OS_Version -I $Emulator_Name`-N $App_path
+`python -m pytest -k mobile_bitcoin_price -H $Emulator_OS_Version -I $Emulator_Name`-N $App_path
 
 __Optional steps__ for more details on setting up appium and running tests on Android or iOS refer to below links:
 * [Get started with mobile automation: Appium & Python](https://qxf2.com/blog/appium-mobile-automation/)
