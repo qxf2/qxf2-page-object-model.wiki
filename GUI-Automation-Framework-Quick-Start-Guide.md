@@ -120,7 +120,7 @@ For understanding XPath structure and writing XPath locators, refer to our blog 
 
 Below are few sample commands for running tests:
 
-a) ```py -m py.test [options]```
+a) ```python -m py.test [options]```
 
 <pre lang='python'>
 -s	used to display the output on the screen			E.g: py.test -s (This will run all the tests in the directory and subdirectories)
