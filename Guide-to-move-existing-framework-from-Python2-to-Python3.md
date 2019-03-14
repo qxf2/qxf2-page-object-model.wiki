@@ -1,6 +1,3 @@
-Guide on Moving Repos from Python2 to Python3
-=============================================
-
 Here is a basic guide when migrating from Python 2 to Python 3 changes done to Qxf2 Repository.
 
 **1**. The first step is auto-converting Python2 to Python3 code. Futurize tool can be used for the same. It takes care of import statement changes, changing the syntax for Print statements.
