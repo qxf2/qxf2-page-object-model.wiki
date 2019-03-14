@@ -1,6 +1,6 @@
-Here is a basic guide when migrating from Python 2 to Python 3 changes done to Qxf2 Repository.
+This is a basic guide on steps you can follow to move your existing Python2 to Python3 framework. 
 
-**1**. The first step is auto-converting Python2 to Python3 code. Futurize tool can be used for the same. It takes care of import statement changes, changing the syntax for Print statements.
+**1**. The first step is auto-converting Python2 code to Python3 code. Futurize tool(http://python-future.org/futurize_cheatsheet.html) can be used for achieving this. It takes care of import statement changes, syntax changes for print and exception statements.
 
 a. Install future
 
