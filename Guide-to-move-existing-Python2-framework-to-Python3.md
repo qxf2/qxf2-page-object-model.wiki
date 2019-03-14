@@ -19,7 +19,7 @@ That was simple. The tool helps to make most of the changes including print, imp
 
 Base_Page.py : iteritems() changed to items()
 
-
+Footer_object.py: Changes need to be done for copyright. For copyright, split is changed according to Python3.
 table_object.py : zip object is changed to list(zip(table_text))[col_index].
 
 
