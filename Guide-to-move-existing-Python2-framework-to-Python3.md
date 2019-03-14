@@ -1,25 +1,24 @@
 This is a basic guide on steps you can follow to move your existing Python2 to Python3 framework. 
 
-**1**. The first step is auto-converting Python2 code to Python3 code. [Futurize tool](http://python-future.org/futurize_cheatsheet.html) can be used for achieving this. It takes care of import statement changes, syntax changes for print and exception statements.
+**1. The first step is auto-converting Python2 code to Python3 code.** [Futurize tool](http://python-future.org/futurize_cheatsheet.html) can be used for achieving this. It takes care of import statement changes, syntax changes for print and exception statements. You can follow the below steps to achieve this
 
 a. Install future
 
-pip install future
+```pip install future```
 
-b. Run futurize
+b. Run futurize after navigating to your current project
 
-futurize --stage1 -w *.py subdir1/*.py subdir2/*.py.
-Note that with recursive globbing in bash, you can apply stage 1 to all Python source files recursively with:
+```futurize --stage1 -w *.py subdir1/*.py subdir2/*.py.```
 
-futurize --stage1 -w **/*.py
+
+```futurize --stage1 -w **/*.py```
 That was simple. The tool helps to make most of the changes including print, import statements, the way we handle exception statements etc. 
 
 
-**2**. Under Page_Objects, replace the existing files with the files with Python3 framework. Those files are changed with import statement changes, syntax changes in Print, Exception.
-
-Footer_object.py: Changes need to be done for copyright. For copyright, split is changed according to Python3.
+**2. Replace some files in Page_Objects.** Some files in Page_Objects, replace the existing files with the files with Python3 framework. Those files are changed with import statement changes, syntax changes in Print, Exception.
 
 Base_Page.py : iteritems() changed to items()
+
 
 table_object.py : zip object is changed to list(zip(table_text))[col_index].
 
