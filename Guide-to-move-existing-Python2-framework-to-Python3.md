@@ -26,9 +26,9 @@ Some other changes we made to our tests were related to using split and zip func
 
 **5 Copying requirements.txt**. requirements.txt can be copied directly from Python3 framework. All latest versions are updated there.
 
-**6 Changes to conftest.py ** In conftest.py, mainly import statements are changed according to Python3.
+**6 Changes to conftest.py** In conftest.py, mainly import statements are changed according to Python3.
 
-**7 Changes for API endpoints ** We have stopped using Base_Mechanize as Python3 does not support Mechanize module. We have replaced it with the Requests module. You can replace Base_Mechanize with Base_API.
+**7 Changes for API endpoints** We have stopped using Base_Mechanize as Python3 does not support Mechanize module. We have replaced it with the Requests module. You can replace Base_Mechanize with Base_API.
 All your other endpoint files need to import Base_API and there may be some changes which you may need to make to comply with Requests module. 
 
 Eg: For our Cars_API_Endpoints: Import statement had to be changed from Base_Mechanize to Base_API.
