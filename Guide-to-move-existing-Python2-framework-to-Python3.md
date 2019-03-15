@@ -8,7 +8,7 @@ a. Install future
 
 b. Run futurize after navigating to your current project
 
-```futurize --stage1 -w qxf2-page-object-model
+```futurize --stage1 -w qxf2-page-object-model```
 
 That was simple. The tool helps to make most of the changes including print, import statements, the way we handle exception statements etc. 
 
