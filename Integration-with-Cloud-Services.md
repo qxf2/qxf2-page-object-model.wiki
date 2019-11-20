@@ -30,6 +30,7 @@ In case you want to run the test in remote, use command line option '-M' in the 
 ```python -m py.test -B chrome -V 50 -P "OS X" -O Yosemite -M y```
 
 In case you want to run the Mobile test with Browserstack.Use the command as below:
+
 ```pytest -k test_mobile_bitcoin_price -H 8.0 -I "Google Pixel" -N "/Users/apple/Downloads" -M y```
 
 
