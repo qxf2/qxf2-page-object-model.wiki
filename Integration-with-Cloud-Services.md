@@ -29,6 +29,12 @@ You can follow the step by step guide and the detailed code samples given in our
 In case you want to run the test in remote, use command line option '-M' in the py.test. For Example:- If you want to run example test shown above on OS X Yosemite using a Chrome browser use the below command:
 ```python -m py.test -B chrome -V 50 -P "OS X" -O Yosemite -M y```
 
+In case you want to run the Mobile test with Browserstack.Use the command as below:
+```pytest -k test_mobile_bitcoin_price -H 8.0 -I "Google Pixel" -N "/Users/apple/Downloads" -M y```
+
+
+
+
 ## **Sauce Labs**
 
 In case you want to run automated tests using [Sauce Labs](https://saucelabs.com/), you can set REMOTE_BROWSER_PLATFROM to 'SL'. You can also configure py.test to run tests on Sauce Labs. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to py.test. 
