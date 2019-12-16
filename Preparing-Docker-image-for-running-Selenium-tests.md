@@ -13,7 +13,7 @@ We have created a Dockerfile and placed it in the Root directory. This file will
 2. Install essential developer tools.
 3. Install user specified chrome version and chrome driver version
 4. Install user specified firefox version and Geckodriver version
-5. Install Python 2.7 and Python Pip
+5. Install Python 3.5 and Python Pip
 
 
 ## **Building the Docker image**
