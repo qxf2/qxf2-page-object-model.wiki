@@ -156,7 +156,7 @@ e)```python tests/test_mobile_bitcoin_price --mobile_os_version (android version
 
 f) ```python -m pytest --browser headless-chrome``` (to run a test against headless-chrome)
 
-g) ```python -m pytest -k example_form --browser firefox --ver 57 --os_name windows --os_version 10 --remote_flag Y`` (to run a test against browserstack/sauce lab)
+g) ```python -m pytest -k example_form --browser firefox --ver 57 --os_name windows --os_version 10 --remote_flag Y``` (to run a test against browserstack/sauce lab)
 
 
 
