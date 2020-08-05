@@ -120,26 +120,41 @@ For understanding XPath structure and writing XPath locators, refer to our blog 
 
 Below are few sample commands for running tests:
 
-a) ```python -m py.test [options]```
+a) ```python -m pytest [options]```
 
 <pre lang='python'>
--s	used to display the output on the screen			E.g: py.test -s (This will run all the tests in the directory and subdirectories)
--U  	used to run against specific URL				E.g: py.test -U http://YOUR_localhost_URL (This will run against your local instance)
--A      used to run against the url of the api                          E.g: py.test -A http://YOUR_localhost_api_URL
--M  	used to run tests on Browserstack/Sauce Lab			E.g: py.test -s -M Y -U https://qxf2.com	
--B all	used to run the test against multiple browser 			E.g: py.test -B all(This will run each test against the list of browsers specified in the conftest.py file,firefox and chrome in our case)
--V/-O	used to run against different browser versions/os versions	E.g: py.test -V 44 -O 8 (This will run each test 4 times in different browser version(default=45 & 44) and OS(default=7 & 8) combination)
--h	help for more options 						E.g: py.test -h
--k      used to run tests which match the given substring expression 	E.g: py.test -k table  (This will trigger test_example_table.py test)
--S	used to post pytest reports on the Slack channel		E.g: py.test -S Y -v > log/pytest_report.log
--n 	used to run tests in parallel					E.g: py.test -n 3 -v (This will run three tests in parallel)
+
+-s	used to display the output on the screen			E.g: python -m pytest -s (This will run all the tests in the directory and subdirectories)
+
+--base_url  used to run against specific URL			        E.g: python -m pytest --base_url http://YOUR_localhost_URL (This will run against your local instance)
+
+--remote_flag  used to run tests on Browserstack/Sauce Lab	        E.g: python -m pytest -s --remote_flag Y --base_url https://qxf2.com
+
+--browser all	used to run the test against multiple browser 		E.g: python -m pytest ---browser all(This will run each test against the list of browsers specified in the conftest.py file, firefox, and chrome in our case)
+
+--ver/--os_version used to run against different browser versions/os versions     E.g: python -m pytest --ver 44 --os_version 8 (This will run each test 4 times in different browser version(default=45 & 44) and OS(default=7 & 8) combination)
+
+-h	help for more options 						E.g: python -m pytest -h
+
+-k      used to run tests which match the given substring expression 	E.g: python -m pytest -k table  (This will trigger test_example_table.py test)
+
+--slack_flag	used to post pytest reports on the Slack channel	E.g: python -m pytest --slack_flag Y -v > log/pytest_report.log
+
+-n 	used to run tests in parallel				        E.g: python -m pytest -n 3 -v (This will run three tests in parallel)
+
+--tesults used to report test results to tesults			E.g: python -m pytest test_example_form.py --tesults Y(This will report test report to tesults)
+				
 </pre>
 
 b) ```python tests/test_example_form.py``` (can also be used to run standalone test)
 
-c) ```python tests/test_example_form.py -B Chrome``` (to run against chrome)
+c) ```python tests/test_example_form.py --browser Chrome``` (to run against chrome)
 
 d) ```python tests/test_api_example.py``` 
+
+e)```python tests/test_mobile_bitcoin_price --mobile_os_version (android version) --device_name (simulator) --app_path (.apk location on local) --remote_flag Y``` (to run Mobile test case on Broswestack)remote_credentials.py NOTE: For running tests in Browserstack, need to update Username/Accesskey from Browserstack Account to remote_credentials.py under conf.
+
+e) ```python -m pytest --browser headless-chrome``` (to run a test against headless-chrome)
 
 
 
