@@ -154,7 +154,9 @@ d) ```python tests/test_api_example.py```
 
 e)```python tests/test_mobile_bitcoin_price --mobile_os_version (android version) --device_name (simulator) --app_path (.apk location on local) --remote_flag Y``` (to run Mobile test case on Broswestack)remote_credentials.py NOTE: For running tests in Browserstack, need to update Username/Accesskey from Browserstack Account to remote_credentials.py under conf.
 
-e) ```python -m pytest --browser headless-chrome``` (to run a test against headless-chrome)
+f) ```python -m pytest --browser headless-chrome``` (to run a test against headless-chrome)
+
+g) ```python -m pytest -k example_form --browser firefox --ver 57 --os_name windows --os_version 10 --remote_flag Y`` (to run a test against browserstack/sauce lab)
 
 
 
