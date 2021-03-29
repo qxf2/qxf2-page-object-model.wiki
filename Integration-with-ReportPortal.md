@@ -9,7 +9,7 @@ report_portal_uuid = "Your-report-portal-uuid"
 report_portal_endpoint = "Your-report-portal-endpoint"
 
 ```
-Refer to our post if you are new to [Reportportal](https://qxf2.com/blog/reportportal-integration-with-pytest/). To attach info and screenshots refer[this](https://qxf2.com/blog/sending-images-and-log-messages-to-reportportal/).
+Refer to our post if you are new to [Reportportal](https://qxf2.com/blog/reportportal-integration-with-pytest/). To attach info and screenshots refer [this](https://qxf2.com/blog/sending-images-and-log-messages-to-reportportal/).
 
 
 We configured pytest to run tests on Reportportal by providing hooks and fixtures . These are stored in conftest.py file as shown below.
@@ -49,6 +49,14 @@ def reportportal_service(request):
         print("Python says:%s"%str(e))
 
     return reportportal_pytest_service
+```
+In conftest.py in pytest_addoption add these below lines
+```
+parser.addini("rp_uuid",'help',type="pathlist")
+parser.addini("rp_endpoint",'help',type="pathlist")
+parser.addini("rp_project",'help',type="pathlist")
+parser.addini("rp_launch",'help',type="pathlist")
+
 ```
 When the pytest sees the report portal in test parameter, it connects with reportportal with our UUID, endpoints, project and Launch. We set the reportportal service object if we run with reportportal. If the reportportal service is true then we set up the rp_logger object.
 
