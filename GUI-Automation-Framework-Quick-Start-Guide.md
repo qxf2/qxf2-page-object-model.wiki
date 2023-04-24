@@ -146,13 +146,13 @@ a) ```python -m pytest [options]```
 				
 </pre>
 
-b) ```python tests/test_example_form.py``` (can also be used to run standalone test)
+b) ```python -m pytest tests/test_example_form.py``` (can also be used to run standalone test)
 
-c) ```python tests/test_example_form.py --browser Chrome``` (to run against chrome)
+c) ```python -m pytest tests/test_example_form.py --browser Chrome``` (to run against chrome)
 
-d) ```python tests/test_api_example.py``` 
+d) ```python -m pytest tests/test_api_example.py``` 
 
-e)```python tests/test_mobile_bitcoin_price --mobile_os_version (android version) --device_name (simulator) --app_path (.apk location on local) --remote_flag Y``` (to run Mobile test case on Broswestack)remote_credentials.py NOTE: For running tests in Browserstack, need to update Username/Accesskey from Browserstack Account to remote_credentials.py under conf.
+e)```python -m pytest tests/test_mobile_bitcoin_price --mobile_os_version (android version) --device_name (simulator) --app_path (.apk location on local) --remote_flag Y``` (to run Mobile test case on Broswestack)remote_credentials.py NOTE: For running tests in Browserstack, need to update Username/Accesskey from Browserstack Account to remote_credentials.py under conf.
 
 f) ```python -m pytest --browser headless-chrome``` (to run a test against headless-chrome)
 
