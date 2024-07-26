@@ -1,7 +1,7 @@
 
  Welcome! This is a **Pythonic web, mobile and API automation framework** that helps you write robust tests quickly right from the start. Which means you save time and money that would be spent developing and maintaining a test automation framework.
 
-This framework is based on the page object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, Email, TestRail, pytest, BrowserStack, Sauce Labs, LambdaTest etc., and helps you get started with QA automation of mobile (Android and iOS) and web applications quickly. This repository is developed and maintained by [Qxf2 Services](https://qxf2.com).
+This framework is based on the page object pattern. It comes with many useful third-party integrations like CircleCI, Jenkins, Slack, Email, TestRail, Tesults, Report Portal, pytest, BrowserStack, Sauce Labs, LambdaTest etc., and helps you get started with QA automation of mobile (Android and iOS) and web applications quickly. This repository is developed and maintained by [Qxf2 Services](https://qxf2.com).
   
 # **Table of contents**
 
@@ -24,12 +24,12 @@ This framework is based on the page object pattern. It comes with many useful th
     2. [CircleCI](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-CI-Tools#circleci)
 7. [Integration with ReportPortal](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-ReportPortal)
 8. [Integration with Slack](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Slack)
-9. [Utilities](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
+9. [Email pytest report with Gmail](https://github.com/qxf2/qxf2-page-object-model/wiki/Email-pytest-report-with-Gmail)
+10. [Utilities](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities)
     1. [Wrapit](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#wrapit)
           * [Screenshot](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#screenshot)
           * [Exception Handler](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#exeception-handler)
     2. [Secure Shell(SSH)](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#secure-shellssh)
     3. [Compare CSV files](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#compare-csv-files)
     4. [Compare Excel files](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#compare-excel-files)
-    5. [GMail](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#gmail)
 

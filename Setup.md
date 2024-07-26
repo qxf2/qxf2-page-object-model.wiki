@@ -39,12 +39,16 @@ __If your setup goes well__, you should be to run a simple test with this comman
 
 __Optional steps__ for integrating with third-party tools: 
 
-* [Integrate our Python test automation framework with Testrail](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Testrail) 
+* [Integrate our Python test automation framework with Testrail](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Testrail)
+* [Integration with ReportPortal](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-ReportPortal) 
 * [Integrate our Python GUI/web automation framework with BrowserStack ](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Cloud-Services#browserstack)
-* [Integrate our Python Selenium automation framework with Sauce Labs ](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Cloud-Services#sauce-labs)
+* [Integrate our Python Selenium automation framework with Sauce Labs](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Cloud-Services#sauce-labs)
+* [Integrate our Python GUI/web automation framework with LambdaTest](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Cloud-Services#lambdatest)
 * [Run Python integration tests on Jenkins ](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-CI-Tools#jenkins)
 * [Run Python integration tests on CircleCI ](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-CI-Tools#circleci)
-* [Post Python automation test results on Slack ](https://github.com/qxf2/qxf2-page-object-model/wiki/Utilities#slack-integration)
+* [Post Python automation test results on Slack ](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Slack)
+* [Email pytest report with Gmail](https://github.com/qxf2/qxf2-page-object-model/wiki/Email-pytest-report-with-Gmail)
+
 
 
 __3. Setup for Mobile/Appium automation__
@@ -60,7 +64,8 @@ d) [Install the appium Python client library](https://pypi.python.org/pypi/Appiu
 pip install Appium-Python-Client
 
 __If your setup goes well__, you should be to run a simple mobile test with this command after starting the Appium and Android emulator:
-`python -m pytest -k mobile_bitcoin_price -H $Emulator_OS_Version -I $Emulator_Name`-N $App_path
+
+`python -m pytest -k mobile_bitcoin_price --mobile_os_versio $Emulator_OS_Version --device_name $Emulator_Name --app_path $App_path`
 
 __Optional steps__ for more details on setting up appium and running tests on Android or iOS refer to below links:
 * [Get started with mobile automation: Appium & Python](https://qxf2.com/blog/appium-mobile-automation/)

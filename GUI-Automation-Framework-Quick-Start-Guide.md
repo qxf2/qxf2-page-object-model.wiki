@@ -40,6 +40,8 @@ Our sample tests(test_example_form.py) would fill the example form in the seleni
 ## **How to define the Page Objects**
 The selenium-tutorial-main web page consists of a header, footer, form and table objects. The header and footer objects are common across both the pages. The form and table objects are specific to the webpage. 
 
+Note: page objects of selenium tutorial web page available at ```page_objects/examples/selenium_tutorial_webpage/```
+
 We have created Page Objects for the following:
 
 * ```header_object.py``` models the header objects like the logo, the tag-line and the hamburger menu as Page objects. 
@@ -63,32 +65,34 @@ from table_object import Table_Object
 Here is the sample test script for setting the name in the Name field of the example form.
 ```
 #The import statements import: standard Python modules,conf,credential files
+import os,sys,time
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from page_objects.PageFactory import PageFactory
-from utils.Option_Parser import Option_Parser
 import conf.example_form_conf as conf
-import conf.testrail_caseid_conf as testrail_file
+import pytest
 
-def test_example_form(base_url,browser,browser_version,os_version,os_name,remote_flag,testrail_flag,tesults_flag, test_run_id,remote_project_name,remote_build_name):
+def test_example_form(test_obj):
     "Run the test"
     try:
 	#Initalize flags expected and actual pass are used to keep track of the number of passed and failed
         expected_pass = 0
         actual_pass = -1
 
-        #1. Create a test object and fill the example form.
-        test_obj = PageFactory.get_page_object("Main Page",base_url=base_url)
+        # Create a test object and fill the example form.
+        test_obj = PageFactory.get_page_object("Main Page",base_url=test_obj.base_url)
+        #Set start_time with current time
+        start_time = int(time.time())
 
-        #2. Setup and register a driver
-        start_time = int(time.time())	#Set start_time with current time
-        test_obj.register_driver(remote_flag,os_name,os_version,browser,browser_version)
+        # Turn on the highlighting feature
+        test_obj.turn_on_highlight()
 
-        #3 Get the test details from the conf file
+        # Get the test details from the conf file
         name = conf.name
         email = conf.email
         phone = conf.phone_no
         gender = conf.gender
- 
-        #4. Set name in example form
+        
+        # Set name in example form
         result_flag = test_obj.set_name(name) 
         test_obj.log_result(result_flag,
                             positive="Name was successfully set to: %s\n"%name,

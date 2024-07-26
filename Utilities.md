@@ -1,21 +1,10 @@
 # Table of contents
-*  [Slack Integration](#slack-integration)
 *  [Wrapit](#wrapit)
    1.  [Screenshot](#screenshot)
    2.  [Exception Handler](#exeception-handler)
 *  [Secure Shell(SSH)](#secure-shellssh)
 *  [Compare CSV files](#compare-csv-files)
 *  [Compare Excel files](#compare-excel-files)
-*  [Gmail](#gmail)
-
-
-
-## **Slack Integration**
-We created a utility script(post_test_reports_to_slack.py) to post the test reports on Slack channel. You can generate Slack incoming webhook URL by referring our blog [Post pytest test results on Slack](https://qxf2.com/blog/post-pytest-test-results-on-slack/) and use the generated incoming webhook URL in the utility script.
-
-To generate a test report in .txt or .log format, use '> test_report.log' argument in the py.test command:
-
-For Example, To run the test use the command -> ```pytest -m -v -S Y > pytest_report.log```
 
 ## **Wrapit**
 
@@ -63,31 +52,6 @@ if __name__=='__main__':
 ```
 
 For more details, you can refer to our detail guide "SSH using python Paramiko" for more information. 
-
-## **GMail**
-
-A simple IMAP util is used to interact with IMAP servers. You can connect to your IMAP host, login to the email, fetch latest messages in the inbox, search for a subject and return the latest unique ids of the emails, fetch the email body for a given uid etc., All the parameters needed for this script are maintained in env_conf file and rename the file to .env . 
-
-```
-#---EXAMPLE USAGE---
-if __name__=='__main__':
-    #Fetching conf details from the conf file
-    imap_host = conf_file.imaphost
-    username = conf_file.gmail_user
-    password = conf_file.gmail_app_password
-
-    #Initialize the email object
-    email_obj = Email_Util()
-
-    #Connect to the IMAP host
-    email_obj.connect(imap_host)
-    
-    #Login
-    if email_obj.login(username,password):
-        print ("PASS: Successfully logged in.")
-    else:
-        print ("FAIL: Failed to login")
-```
 
 ## **Compare CSV files**
 
