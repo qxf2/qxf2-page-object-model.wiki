@@ -34,6 +34,7 @@ targets = ['asd@xyz.com','qwe@xyz.com'] # Add recipients email address in a list
     Refer following resources for it:
     
     #Src: https://support.google.com/accounts/answer/185839?hl=en
+    
     #Src: https://support.google.com/mail/answer/185833?hl=en
 
 * To email test report with our framework use following command from the root of repo
