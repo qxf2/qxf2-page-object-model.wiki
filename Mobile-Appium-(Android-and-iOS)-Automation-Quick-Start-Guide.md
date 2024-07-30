@@ -112,20 +112,20 @@ b) Make sure you have the Appium and Android or iOS emulator running. __pytest t
 
 c) Use __pytest --h__ to check all the pytest options which can be used to run the test. Listed below are some options requied to run mobile tests.
 ```
-  -M REMOTE_FLAG, --remote_flag=REMOTE_FLAG
+  REMOTE_FLAG, --remote_flag=REMOTE_FLAG
                         Run the test in Browserstack/Sauce Lab: Y or N
-  -G MOBILE_OS_NAME, --mobile_os_name=MOBILE_OS_NAME
+  MOBILE_OS_NAME, --mobile_os_name=MOBILE_OS_NAME
                         Enter operating system of mobile. Ex: Android, iOS
-  -H MOBILE_OS_VERSION, --mobile_os_version=MOBILE_OS_VERSION
+  MOBILE_OS_VERSION, --mobile_os_version=MOBILE_OS_VERSION
                         Enter version of operating system of mobile: 8.1.0
-  -I DEVICE_NAME, --device_name=DEVICE_NAME
+  DEVICE_NAME, --device_name=DEVICE_NAME
                         Enter device name. Ex: Emulator, physical device name
-  -J APP_PACKAGE, --app_package=APP_PACKAGE
+  APP_PACKAGE, --app_package=APP_PACKAGE
                         Enter name of app package. Ex: bitcoininfo
-  -K APP_ACTIVITY, --app_activity=APP_ACTIVITY
+  APP_ACTIVITY, --app_activity=APP_ACTIVITY
                         Enter name of app activity. Ex: .MainActivity
-  -Q DEVICE_FLAG, --device_flag=DEVICE_FLAG
+  DEVICE_FLAG, --device_flag=DEVICE_FLAG
                         Enter Y or N. 'Y' if you want to run the test on device. 'N' if you want to run the test on emulator.
-  -D APP_NAME, --app_name=APP_NAME
+  APP_NAME, --app_name=APP_NAME
                         Enter application name to be uploaded.Ex:Bitcoin
 ```
