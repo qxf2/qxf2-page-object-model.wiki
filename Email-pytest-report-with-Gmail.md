@@ -38,7 +38,7 @@ targets = ['asd@xyz.com','qwe@xyz.com'] # Add recipients email address in a list
     #Src: https://support.google.com/mail/answer/185833?hl=en
 
 * To email test report with our framework use following command from the root of repo
-- e.g. pytest -s -v --email_pytest_report y --html=log/pytest_report.html
+- e.g. `pytest -s -v --email_pytest_report y --html=log/pytest_report.html`
 
 ## **Other Gmail Activities**
 
