@@ -2,12 +2,12 @@ The setup for our open-sourced Python test automation framework is fairly simple
 
 The setup has four parts:
 
-1. Prerequisites 
-2. Setup for GUI/Selenium automation
-3. Setup for Mobile/Appium automation
-4. Setup for API automation
+1. [Prerequisites](#1-Prerequisites)   
+2. [Setup for GUI/Selenium automation](#2-setup-for-guiselenium-automation)
+3. [Setup for Mobile/Appium automation](#3-setup-for-mobileappium-automation)
+4. [Setup for API automation](#4-setup-for-api-automation)
 
-__1. Prerequisites__
+## **1. Prerequisites**
 
 a) Install Python 3.x
 
@@ -15,12 +15,12 @@ b) Add Python 3.x to your PATH environment variable
 
 c) If you do not have it already, get pip (NOTE: Most recent Python distributions come with pip)
 
-d) pip install -r requirements.txt to install dependencies
+d) `pip install -r requirements.txt` to install dependencies
 
 If you ran into some problems on step (d), please report them as an issue or email Arun(mak@qxf2.com).
 
 
-__2. Setup for GUI/Selenium automation__
+## **2. Setup for GUI/Selenium automation**
  
 
 a) Get setup with your browser driver. If you don't know how to, please try:
@@ -49,10 +49,7 @@ __Optional steps__ for integrating with third-party tools:
 * [Post Python automation test results on Slack ](https://github.com/qxf2/qxf2-page-object-model/wiki/Integration-with-Slack)
 * [Email pytest report with Gmail](https://github.com/qxf2/qxf2-page-object-model/wiki/Email-pytest-report-with-Gmail)
 
-
-
-__3. Setup for Mobile/Appium automation__
-
+## **3. Setup for Mobile/Appium automation**
 
 a) [Download and Install appium desktop app](https://github.com/appium/appium-desktop/releases/latest)
 
@@ -71,8 +68,7 @@ __Optional steps__ for more details on setting up appium and running tests on An
 * [Get started with mobile automation: Appium & Python](https://qxf2.com/blog/appium-mobile-automation/)
 * [Get Set Test an iOS app using Appium and Python](https://qxf2.com/blog/get-set-test-an-ios-app-using-appium-and-python/)
 
-
-__4. Setup for API automation__
+## **4. Setup for API automation**
 
 a. Get Cars API code from repo https://github.com/qxf2/cars-api using command "git clone https://github.com/qxf2/cars-api.git"
 
