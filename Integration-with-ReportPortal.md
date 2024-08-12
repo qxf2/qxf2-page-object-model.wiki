@@ -1,8 +1,8 @@
-Report portal services is mainly used for analysing the test results. We integrate the report analysis with our framework. It collects and store the test log information and screenshot images in the report portal.
+ReportPortal services are mainly used for analyzing test results. We integrate report analysis into our framework, which collects and stores test log information and screenshot images in the Report Portal.
 
-## **Reportportal**
+## **ReportPortal**
 
-To run the automated test with reportportal you have to provide the Reportportal api_key, endpoint, project name and launch. Refer env_conf file available at root of our repo and you can rename it to .env. Report portal api_key and endpoint can be taken from your reportportal profile. If you are a Qxf2 employee please ask your collegaues for these values.
+To run the automated test with ReportPortal you have to provide the ReportPortal api_key, endpoint, project name and launch. Refer env_conf file available at root of our repo and you can rename it to .env. ReportPortal api_key and endpoint can be taken from your ReportPortal profile. If you are a Qxf2 employee please ask your colleagues for these values.
 
 ```
 report_portal_api_key = "Your-report-portal-api_key"
@@ -12,7 +12,7 @@ report_portal_endpoint = "Your-report-portal-endpoint"
 Refer to our post if you are new to [Reportportal](https://qxf2.com/blog/reportportal-integration-with-pytest/). To attach info and screenshots refer [this](https://qxf2.com/blog/sending-images-and-log-messages-to-reportportal/).
 
 
-We configured pytest to run tests on Reportportal by providing hooks and fixtures . These are stored in conftest.py file as shown below.
+We configured pytest to run tests on ReportPortal by providing hooks and fixtures . These are stored in conftest.py file as shown below.
 
 ```
 @pytest.hookimpl()
@@ -61,6 +61,6 @@ parser.addini("rp_project",'help',type="pathlist")
 parser.addini("rp_launch",'help',type="pathlist")
 
 ```
-When the pytest sees the report portal in test parameter, it connects with reportportal with our api_key, endpoints, project and Launch. We set the reportportal service object if we run with reportportal. If the reportportal service is true then we set up the rp_logger object.
+When the pytest sees the ReportPortal in test parameter, it connects with ReportPortal with our api_key, endpoints, project and Launch. We set the ReportPortal service object if we run with `--reportportal`. If the ReportPortal service is true then we set up the rp_logger object.
 
 To run pytest with reportportal: ```pytest -k example --reportportal```
