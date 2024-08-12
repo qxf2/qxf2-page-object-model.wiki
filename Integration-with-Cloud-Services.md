@@ -15,7 +15,7 @@ REMOTE_ACCESS_KEY = "Enter your access key"
 
 ## **BrowserStack** 
 
-To run your automated tests using [BrowserStack](https://www.browserstack.com/), you must provide a valid username, access key, and set parameter ```REMOTE_BROWSER_PLATFROM = "BS"```. These parameters are fetched from .env.remote file as a envirnment variable. Refer env_remote file in our framework and above setup section.
+To run your automated tests using [BrowserStack](https://www.browserstack.com/), you must provide a valid username, access key, and set parameter ```REMOTE_BROWSER_PLATFROM = "BS"```. These parameters are fetched from .env.remote file as an environment variable. Refer env_remote file in our framework and above setup section.
 
 Refer to our post on [Get started with BrowserStack](https://qxf2.com/blog/browserstack-part1/) if you are new to BrowserStack.
 
@@ -32,7 +32,7 @@ def remote_flag(request):
         print("Exception when trying to run test: %s"%__file__)
         print("Python says:%s"%str(e))
 ```
-Every time pytest sees the browser as the test function parameter it executes the pytest fixture which looks if any command line parameter has been provided if no option is given pytest uses the default option that was mentioned when the option was added.
+Every time pytest sees the browser as the test function parameter, it executes the pytest fixture. This fixture checks if any command line parameter has been provided. If no option is given, pytest uses the default option that was mentioned when the option was added.
 
 You can follow the step by step guide and the detailed code samples given in our post [How to configure py.test to work with BrowserStack](https://qxf2.com/blog/pytest-and-browserstack/) for configuring py.test to work with BrowerStack.
 
@@ -40,7 +40,7 @@ In case you want to run the test in remote, use command line option '--remote_fl
 
 ```python -m pytest --browser chrome --ver 90 --os_name "OS X" --os_version Yosemite --remote_flag y```
 
-In case you want to run the Mobile test with Browserstack.Use the command as below:
+In case you want to run the Mobile test with Browserstack, use the command as below:
 
 ```pytest -k test_mobile_bitcoin_price --mobile_os_name Android --mobile_os_version 8.0 --device_name "Google Pixel" --app_path "/Users/apple/Downloads/" --remote_flag y```
 
