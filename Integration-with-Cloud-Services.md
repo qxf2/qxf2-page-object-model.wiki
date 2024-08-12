@@ -55,7 +55,7 @@ For more details, refer our blog posts Running Selenium automation using Sauce L
 
 ## **LambdaTest**
 
-n case you want to run automated tests using [LambdaTest](https://www.lambdatest.com/), you can set ```"REMOTE_BROWSER_PLATFROM" = "LT"```, valid username, access_key under .env.remote file. Refer above setup section for more details.
+In case you want to run automated tests using [LambdaTest](https://www.lambdatest.com/), you can set ```"REMOTE_BROWSER_PLATFROM" = "LT"```, valid username, access_key under .env.remote file. Refer above setup section for more details.
 You can also configure pytest to run tests on LambdaTest. You can simply add details like the browser, the browser version, the operating system, the operating system version as command line parameters to pytest.
 
 ```pytest --browser chrome --ver 90  --remote_flag y```
