@@ -1,4 +1,4 @@
-# Table of Contents
+# Table of Contents #
 * [Sample API Application](#Sample-application)
 * [Usage Example](#usage-example)
      * [Get set with API test framework ](#get-set-with-api-test-framework)
