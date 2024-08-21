@@ -1,3 +1,11 @@
+[Qxf2's Player-Interface pattern based API Framework](https://qxf2.com/blog/easily-maintainable-api-test-automation-framework/) enables creating API automation tests against your application under test. The Framework abstracts over the endpoints using [Endpoints](https://github.com/qxf2/qxf2-page-object-model/blob/master/endpoints/Cars_API_Endpoints.py) layer, the [Interface](https://github.com/qxf2/qxf2-page-object-model/blob/master/endpoints/API_Interface.py) layer collects all endpoint abstractions & the [Player](https://github.com/qxf2/qxf2-page-object-model/blob/master/endpoints/API_Player.py) layer maintains business logic, the [Test](https://github.com/qxf2/qxf2-page-object-model/blob/master/tests/test_api_example.py) communicates with the `Player` layer to run various validations.
+
+## Setup ##
+Follow these steps to setup your test environment:
+1. Install the required `Python` modules using `pip` - `pip install -r requirements.txt`
+2. Run the test using `pytest` - `python -m pytest tests/test_api_example.py`
+>[!NOTE]
+>The API tests that comes out of the box with the framework runs against an [application Qxf2 created](https://www.google.co.in/url?sa=t&source=web&rct=j&opi=89978449&url=https://github.com/qxf2/cars-api) to write automation tests.
 # Table of Contents #
 * [Sample API Application](#Sample-application)
 * [Usage Example](#usage-example)
