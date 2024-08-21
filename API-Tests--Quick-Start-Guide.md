@@ -1,11 +1,32 @@
-[Qxf2's Player-Interface pattern based API Framework](https://qxf2.com/blog/easily-maintainable-api-test-automation-framework/) enables creating API automation tests against your application under test. The Framework abstracts over the endpoints using [Endpoints](https://github.com/qxf2/qxf2-page-object-model/blob/master/endpoints/Cars_API_Endpoints.py) layer, the [Interface](https://github.com/qxf2/qxf2-page-object-model/blob/master/endpoints/API_Interface.py) layer collects all endpoint abstractions & the [Player](https://github.com/qxf2/qxf2-page-object-model/blob/master/endpoints/API_Player.py) layer maintains business logic, the [Test](https://github.com/qxf2/qxf2-page-object-model/blob/master/tests/test_api_example.py) communicates with the `Player` layer to run various validations.
+API automation offers a sweet spot between unit testing and GUI automation. Most web applications these days have RESTful interfaces which makes them suitable aspirants for API automation. [Qxf2's Player-Interface pattern based API Framework](https://qxf2.com/blog/easily-maintainable-api-test-automation-framework/) enables creating API automation tests against these RESTful applications. The Framework abstracts over the endpoints using [Endpoints](https://github.com/qxf2/qxf2-page-object-model/blob/master/endpoints/Cars_API_Endpoints.py) layer, the [Interface](https://github.com/qxf2/qxf2-page-object-model/blob/master/endpoints/API_Interface.py) layer collects all endpoint abstractions & the [Player](https://github.com/qxf2/qxf2-page-object-model/blob/master/endpoints/API_Player.py) layer maintains business logic, the [Test](https://github.com/qxf2/qxf2-page-object-model/blob/master/tests/test_api_example.py) communicates with the `Player` layer to run validations. API automation is fast, robust and much easier to maintain than GUI automation.
 
 ## Setup ##
 Follow these steps to setup your test environment:
-1. Install the required `Python` modules using `pip` - `pip install -r requirements.txt`
-2. Run the test using `pytest` - `python -m pytest tests/test_api_example.py`
 >[!NOTE]
->The API tests that comes out of the box with the framework runs against an [application Qxf2 created](https://www.google.co.in/url?sa=t&source=web&rct=j&opi=89978449&url=https://github.com/qxf2/cars-api) to write automation tests.
+>These steps will work on `unix` environments, if you are using `Windows` use relevant commands.
+
+1. Create a  `Python 3.x` virtual environment using `venv` and activate it
+```
+# Create a virtual environment
+python -m venv <virutual_env_location>
+# Activate the virtual environment
+source <virtual_env_location>/bin/activate
+```
+
+2. Install the required `Python` modules using `pip`
+```
+# Navigate to project root
+cd qxf2-page-object-model
+# Install modules
+python -m pip install -r requirements.txt
+```
+
+3. Run the test using `pytest`
+```
+# Run API test
+python -m pytest tests/test_api_example.py
+```
+
 # Table of Contents #
 * [Sample API Application](#Sample-application)
 * [Usage Example](#usage-example)
