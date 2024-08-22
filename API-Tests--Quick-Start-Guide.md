@@ -27,6 +27,10 @@ python -m pip install -r requirements.txt
 python -m pytest tests/test_api_example.py
 ```
 
+## API Automation Framework ##
+We created a RESTful app using Flask to sample our API Automation Framework. This app features `/cars`, `/users` & `/register` endpoints. A pictorial depiction of the `Player-Interface` pattern applied against this app will look like this:
+
+![API Automation Framework](https://github.com/user-attachments/assets/c895a46f-8778-42d3-bb14-6380720ccb93)
 # Table of Contents #
 * [Sample API Application](#Sample-application)
 * [Usage Example](#usage-example)
