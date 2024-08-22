@@ -224,7 +224,7 @@ def test_api_example(test_api_obj):
 The test is named `test_<scenario>.py` and the function is named `test_<scenario>`, this is required for `pytest` to collect and run the test function. A `pytest-marker` is used to mark the test, this sample test is marked `API`, using `python -m pytest -m API` will run this specific test or tests that are marked `API`. It has a `module` doc-string to list the steps validated, running `python -m pytest -m API --collect-only` displays useful information about the test. Finally, the `assert` statement marks the end of the test, it validates if all steps passed.
 
 ##### <ins>Asynchronous test</ins> #####
-Here is a sample `Asynchronous` test:
+An Asynchronous test is a suitable choice if you wish to run a few validations to test the reliability and performance of the RESTful application. Here is a sample `Asynchronous` test:
 
 ```
 """
@@ -299,7 +299,7 @@ async def test_api_async_example(test_api_obj):
 
 ```
 
-An `Asynchronous` test is a suitable choice if you wish to run a few validations to test the reliability and performance of the RESTful application. It requires the `pytest-asyncio` plugin and has to be marked `asyncio` using `pytest-marker`. It collects the validations as task groups using `asyncio.TaskGroup` and executes them asynchronously by awaiting on the `I/O` to complete, the order of the tasks executed is always random hence.  For the `Cars-API` application a scenario where a car is added and then addition is verified is not a valid `Async` test operation because the two tasks:
+The test requires the `pytest-asyncio` plugin and has to be marked `asyncio` using `pytest-marker`. It collects the validations as task groups using `asyncio.TaskGroup` and executes them asynchronously by awaiting on the `I/O` to complete, the order of the tasks executed is always random hence.  For the `Cars-API` application a scenario where a car is added and then addition is verified is not a valid `Async` test operation because the two tasks:
 1. Adding a car
 2. Verifying car addition
 
