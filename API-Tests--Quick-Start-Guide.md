@@ -36,7 +36,9 @@ We created a [RESTful app using Flask](https://github.com/qxf2/cars-api) to samp
 
 ![API Automation Framework](https://github.com/user-attachments/assets/c895a46f-8778-42d3-bb14-6380720ccb93)
 
-The `Test` when run validates the business logic in the `API_Player` file. The `API_Player` file calls upon the `API_Interface` to run support `HTTP` methods against the endpoints available in the `<endpoint>_API_Endpoints` file. The Framework supports creating `synchronous` and `Asynchronous` tests.
+The `Test` when run validates the business logic in the `API_Player` file. The `API_Player` file calls upon the `API_Interface` to run supported `HTTP` methods against the endpoints available in the `<endpoint>_API_Endpoints` file.
+>[!NOTE]
+>The Framework supports creating `synchronous` and `Asynchronous` tests.
 
 #### <ins>Directory Structure</ins> ####
 The `endpoints` directory houses the files for API Automation Framework and the test files are present in the `tests` directory.
