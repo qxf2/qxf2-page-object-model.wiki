@@ -59,8 +59,9 @@ tests
 
 #### <ins>API Automation Test</ins> ####
 
-##### Synchronous #####
-Here is a sample  synchronous test we have written for the `Cars-API` app:
+##### <ins>Synchronous</ins> #####
+Here is a sample `synchronous` test we have written for the `Cars-API` app:
+
 ```
 """
 
@@ -222,112 +223,80 @@ def test_api_example(test_api_obj):
 
 The test is named `test_<scenario>.py` and the function is named `test_<scenario>`, this is required for `pytest` to collect and run the test function. A `pytest-marker` is used to mark the test, this sample test is marked `API`, using `python -m pytest -m API` will run this specific test or tests that are marked `API`. It has a `module` doc-string to list the steps validated, running `python -m pytest -m API --collect-only` displays useful information about the test. Finally, the `assert` statement marks the end of the test, it validates if all steps passed.
 
-# Table of Contents #
-* [Sample API Application](#Sample-application)
-* [Usage Example](#usage-example)
-     * [Get set with API test framework ](#get-set-with-api-test-framework)
-     * [Write your first api test ](#write-your-first-api-test)
-     * [How to run tests](#how-to-run-tests)
+##### <ins>Asynchronous</ins> #####
+Here is a sample `Asynchronous` test:
 
-##  **Sample API Application**
-For Player-Interface layer based API Automation Framework, we have written a [sample API application](https://github.com/qxf2/cars-api) called cars_app.py using Python Flask. In cars_app.py application we have features related to getting car details, adding cars, updating cars, removing cars, registering cars, filtering cars etc. We can make the required REST (GET, POST, PUT, DELETE) API calls to use the features. 
->[!NOTE]
->The Player-Interface API Automation Framework now supports `Async` test scenario execution
-
-##  **Usage Example**
-API automation offers a sweet spot between unit testing and GUI automation. Most web applications these days have RESTful interfaces - lending themselves nicely to API automation. At Qxf2, we use the API automation to perform a lot of the test setup activities. API automation is fast, robust and much easier to maintain than GUI automation. The API automation framework is based on object-oriented approach and easier to maintain. 
-To get setup with API and run your tests you need to do the following things.
-
-##  **Get set with API test framework**
-To get ready with API test Framework, follow the steps as below:
-
-1. Get Cars API code from repository https://github.com/qxf2/cars-api. This can be achieved with command as below:
-"git clone https://github.com/qxf2/cars-api.git"
-2. Install Flask (web framework) as it is needed to run our cars-api web server using command "pip install flask"
-3. Before running the tests, Cars app server should be run in the background with command:"python cars-api/cars_app.py".
-
-
-For more information related to API testing, you can refer to the links below:
-https://qxf2.com/blog/easily-maintainable-api-test-automation-framework/
-https://qxf2.com/blog/api-testing-developer-tools/
-https://qxf2.com/blog/api-testing-python-mechanize/
-
-##  **Write your first API test**
-Here is the sample test script for writing a test for the Cars app we discussed earlier.
 ```
 """
-API Test Cases to Player-Interface pattern based Framework will do the following:
-    # Test Case for Adding new car details
-    # Test Case to Update newly added car details
+API Async EXAMPLE TEST
+This test collects tasks using asyncio.TaskGroup object \
+and runs these scenarios asynchronously:
+1. Get the list of cars
+2. Add a new car
+3. Get a specifi car from the cars list
+4. Get the registered cars
 """
 
-import os,sys,time
+import asyncio
+import os
+import sys
+import pytest
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from endpoints.API_Player import API_Player
-from conf import api_example_conf as conf
+from conf import api_example_conf
 
-
-def test_api_example(api_url='http://127.0.0.1:5000'):
+@pytest.mark.asyncio
+# Skip running the test if Python version < 3.11
+@pytest.mark.skipif(sys.version_info < (3,11),
+                    reason="requires Python3.11 or higher")
+async def test_api_async_example(test_api_obj):
     "Run api test"
-    
     try:
-
-        # Create a test object
-        test_obj = API_Player(url=api_url)
         expected_pass = 0
         actual_pass = -1
 
         # set authentication details
-        username = conf.user_name
-        password = conf.password
-        auth_details = test_obj.set_auth_details(username, password)
+        username = api_example_conf.user_name
+        password = api_example_conf.password
+        auth_details = test_api_obj.set_auth_details(username, password)
 
-        # add cars
-        car_details = conf.car_details
+        # Get an existing car detail from conf
+        existing_car = api_example_conf.car_name_1
+        brand = api_example_conf.brand
+        # Get a new car detail from conf
+        car_details = api_example_conf.car_details
 
-        result_flag = test_obj.add_car(car_details=car_details,
-                                       auth_details=auth_details)
-        test_obj.log_result(result_flag,
-                            positive='Successfully added new car with details %s' % car_details,
-                            negative='Could not add new car with details %s' % car_details)
-        
-        
-        # Update car
-        update_car = conf.update_car
-        update_car_name = conf.car_name_2
-        result_flag = test_obj.update_car(auth_details=auth_details,
-                                          car_name=update_car_name,
-                                          car_details=update_car)
-        test_obj.log_result(result_flag,
-                            positive='Successfully updated car : %s' % update_car_name,
-                            negative='Couldnt update car :%s' % update_car_name)
+        async with asyncio.TaskGroup() as group:
+            get_cars = group.create_task(test_api_obj.async_get_cars(auth_details))
+            add_new_car = group.create_task(test_api_obj.async_add_car(car_details=car_details,
+                                                                       auth_details=auth_details))
+            get_car = group.create_task(test_api_obj.async_get_car(auth_details=auth_details,
+                                                                   car_name=existing_car,
+                                                                   brand=brand))
+            get_reg_cars = group.create_task(test_api_obj.async_get_registered_cars(auth_details=auth_details))
 
-
+        test_api_obj.log_result(get_cars.result(),
+                                positive="Successfully obtained the list of cars",
+                                negative="Failed to get the cars")
+        test_api_obj.log_result(add_new_car.result(),
+                                positive=f"Successfully added new car {car_details}",
+                                negative="Failed to add a new car")
+        test_api_obj.log_result(get_car.result(),
+                                positive=f"Successfully obtained a car - {existing_car}",
+                                negative="Failed to add a new car")
+        test_api_obj.log_result(get_reg_cars.result(),
+                                positive="Successfully obtained registered cars",
+                                negative="Failed to get registered cars")
         # write out test summary
-        expected_pass = test_obj.total
-        actual_pass = test_obj.passed
-        test_obj.write_test_summary()
+        expected_pass = test_api_obj.total
+        actual_pass = test_api_obj.passed
+        test_api_obj.write_test_summary()
+        # Assertion
+        assert expected_pass == actual_pass,f"Test failed: {__file__}"
 
-    except Exception, e:
-        test_obj.write("Exception when trying to run test:%s" % __file__)
-        test_obj.write("Python says:%s" % str(e))
+    except Exception as e:
+        test_api_obj.write(f"Exception when trying to run test: {__file__}")
+        test_api_obj.write(f"Python says: {str(e)}")
 
-    # Assertion
-    assert expected_pass == actual_pass
-        
-if __name__ == '__main__':
-    test_api_example()
 ```
 
-##  **How to run tests**
-
- Follow below steps to run test_api_example test:
-
- 1. Start the cars application using command "python cars-api/cars_app.py". 
- 2. Run the test script "python -m pytest -k api -s"
-
-
-
-
-
-
+An `Asynchronous` test is a suitable choice if you wish to run a few validations to test the reliability and performance of the RESTful application. It requires the `pytest-asyncio` plugin and has to be marked `asyncio` using `pytest-marker`. It collects the validations as task groups and executes them asynchronously by awaiting on the `I/O` to complete, the order of the tasks executed is always random hence.  For the `Cars-API` application a scenario where a car is added and then addition is verified is not a valid `Async` test operation because the two tasks: 1. Adding a car, 2. Verifying car addition will be executed in random order.
