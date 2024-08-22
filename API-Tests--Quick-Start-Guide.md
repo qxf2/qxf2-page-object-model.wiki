@@ -59,7 +59,7 @@ tests
 
 #### <ins>API Automation Test</ins> ####
 
-##### <ins>Synchronous</ins> #####
+##### <ins>Synchronous test</ins> #####
 Here is a sample `synchronous` test we have written for the `Cars-API` app:
 
 ```
@@ -223,7 +223,7 @@ def test_api_example(test_api_obj):
 
 The test is named `test_<scenario>.py` and the function is named `test_<scenario>`, this is required for `pytest` to collect and run the test function. A `pytest-marker` is used to mark the test, this sample test is marked `API`, using `python -m pytest -m API` will run this specific test or tests that are marked `API`. It has a `module` doc-string to list the steps validated, running `python -m pytest -m API --collect-only` displays useful information about the test. Finally, the `assert` statement marks the end of the test, it validates if all steps passed.
 
-##### <ins>Asynchronous</ins> #####
+##### <ins>Asynchronous test</ins> #####
 Here is a sample `Asynchronous` test:
 
 ```
