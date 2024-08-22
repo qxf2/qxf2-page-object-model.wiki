@@ -299,7 +299,7 @@ async def test_api_async_example(test_api_obj):
 
 ```
 
-The test requires the `pytest-asyncio` plugin and has to be marked `asyncio` using `pytest-marker`. It collects the validations as task groups using `asyncio.TaskGroup` and executes them asynchronously by awaiting on the `I/O` to complete, the order of the tasks executed is always random hence.  For the `Cars-API` application a scenario where a car is added and then addition is verified is not a valid `Async` test operation because the two tasks:
+The test requires the `pytest-asyncio` plugin and has to be marked `asyncio` using `pytest-marker`. It collects the validations as task groups using `asyncio.TaskGroup` and executes them asynchronously by awaiting on the `I/O` to complete, the order of the tasks executed is always random hence.  For the `Cars-API` application a scenario where a car is added and then addition is verified is not a valid `Async` test candidate because the two tasks:
 1. Adding a car
 2. Verifying car addition
 
