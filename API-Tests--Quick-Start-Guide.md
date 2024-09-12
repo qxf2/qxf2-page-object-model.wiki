@@ -299,4 +299,4 @@ async def test_api_async_example(test_api_obj):
 
 ```
 
-The test requires the pytest-asyncio plugin and should be marked with the `asyncio` marker. It collects validation tasks using `asyncio.TaskGroup` and executes them asynchronously, so the task order is always random. For the `Cars-API` application, a scenario where a car is added and then the addition is verified isn't a valid `async` test because the two tasks depend on each other
+The test requires the pytest-asyncio plugin and should be marked with the `asyncio` marker. It collects validation tasks using `asyncio.TaskGroup` and executes them asynchronously, so the task order is always random. For the `Cars-API` application, a scenario where a car is added and then the addition is verified isn't a valid `async` test because the two tasks depend on each other. For more information on Asynchronous API Automation test refer - [Asynchronous API Automation testing using Qxf2’s Framework](https://qxf2.com/blog/asynchronous-api-automation-testing-using-qxf2s-framework/)
