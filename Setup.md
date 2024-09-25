@@ -22,10 +22,12 @@ If you ran into some problems on step (d), please report them as an issue or ema
 
 ## **2. Setup for GUI/Selenium automation**
  
-Starting with Selenium 4.10, there's no need to manually download browser drivers, as Selenium now automatically downloads both the browser and the driver if they are not already installed. By default, all downloads are stored in the `~/.cache/selenium` directory.
+Starting with Selenium 4.10, there's no need to manually download browser drivers, as Selenium manager is integrated with selenium. It now automatically downloads both the browser and the driver if they are not already installed. By default, all downloads are stored in the `~/.cache/selenium` directory.
 
 __To specify the browser and version:__
-You can run your tests by specifying the browser with the `--browser` argument and, optionally, the version with the `--ver` argument. If the specified browser or version is not already installed, Selenium will download the appropriate browser and driver automatically.
+You can run your tests by specifying the browser with the `--browser` argument and, optionally, the version with the `--ver` argument. If the specified browser or version is not already installed, Selenium will download the appropriate browser and driver automatically and run the test against it.
+
+__Note:__ If you already have a webdriver set up in your system's `PATH` and the version of that webdriver does not match the browser version you are running tests against, your test will fail. To avoid this, remove any previously set up webdrivers from your PATH before running the test to let Selenium handle the downloads.
 
 __Example commands:__
 
