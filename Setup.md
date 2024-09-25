@@ -22,20 +22,20 @@ If you ran into some problems on step (d), please report them as an issue or ema
 
 ## **2. Setup for GUI/Selenium automation**
  
+Starting with Selenium 4.10, there's no need to manually download browser drivers, as Selenium now automatically downloads both the browser and the driver if they are not already installed. By default, all downloads are stored in the `~/.cache/selenium` directory.
 
-a) Get setup with your browser driver. If you don't know how to, please try:
+__To specify the browser and version:__
+You can run your tests by specifying the browser with the `--browser` argument and, optionally, the version with the `--ver` argument. If the specified browser or version is not already installed, Selenium will download the appropriate browser and driver automatically.
 
-   > [For Chrome](https://sites.google.com/a/chromium.org/chromedriver/getting-started)
-
-   > [For Firefox]( https://developer.mozilla.org/en-US/docs/Mozilla/QA/Marionette/WebDriver)
-   	
-#Note: Check Firefox version & Selenium version compatibility before downloading geckodriver.
-
-__If your setup goes well__, you should be to run a simple test with this command:
+__Example commands:__
 
 1. Chrome: `python -m pytest -k example_form --browser Chrome` 
 
 2. Firefox: `python -m pytest -k example_form --browser Firefox`
+
+3. _To specify a version:_ You can add the `--ver` argument to run the test against a specific browser version
+`python -m pytest -k example_form --browser Chrome --ver 115.0`
+This will automatically download both the specified version of the browser and its corresponding webdriver if not already installed.
 
 __Optional steps__ for integrating with third-party tools: 
 
