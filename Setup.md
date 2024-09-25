@@ -27,8 +27,6 @@ Starting with Selenium 4.10, there's no need to manually download browser driver
 __To specify the browser and version:__
 You can run your tests by specifying the browser with the `--browser` argument and, optionally, the version with the `--ver` argument. If the specified browser or version is not already installed, Selenium will download the appropriate browser and driver automatically and run the test against it.
 
-__Note:__ If you already have a webdriver set up in your system's `PATH` and the version of that webdriver does not match the browser version you are running tests against, your test will fail. To avoid this, remove any previously set up webdrivers from your PATH before running the test to let Selenium handle the downloads.
-
 __Example commands:__
 
 1. Chrome: `python -m pytest -k example_form --browser Chrome` 
@@ -38,6 +36,8 @@ __Example commands:__
 3. _To specify a version:_ You can add the `--ver` argument to run the test against a specific browser version
 `python -m pytest -k example_form --browser Chrome --ver 115.0`
 This will automatically download both the specified version of the browser and its corresponding webdriver if not already installed.
+
+__Note:__ _If you already have a webdriver set up in your system's `PATH` and the version of that webdriver does not match the browser version you are running tests against, your test will fail. To avoid this, remove any previously set up webdrivers from your PATH before running the test to let Selenium handle the downloads._
 
 __Optional steps__ for integrating with third-party tools: 
 
