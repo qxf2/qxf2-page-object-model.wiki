@@ -71,6 +71,9 @@ __Optional steps__ for more details on setting up appium and running tests on An
 * [Get Set Test an iOS app using Appium and Python](https://qxf2.com/blog/get-set-test-an-ios-app-using-appium-and-python/)
 
 ## **4. Setup for API automation**
+We set API test configuration (conf/base_url_conf.py `api_base_url` parameter) to run tests on our hosted cars api app at https://cars-app.qxf2.com/. So you don't need any additional mandatory setup steps. You can run API tests with command "python -m pytest -k api -s"
+
+__Optional steps__ If you want to deploy Cars API App locally and run tests on it, you can follow below steps.
 
 a. Get Cars API code from repo https://github.com/qxf2/cars-api using command "git clone https://github.com/qxf2/cars-api.git"
 
@@ -78,9 +81,12 @@ b. Install Flask using command "pip install flask"
 
 c. Run cars-app server using command "python cars-api/cars_app.py"
 
-d. Run test_api_example now using command "python -m pytest -k api -s"
+d. Update API test configuration (conf/base_url_conf.py `api_base_url` parameter) to run tests on locally hosted app url for e.g. http://127.0.0.1:5000. 
 
-__Optional steps__ for more details on setting up API and running tests refer to below link:
+e. Run test_api_example now using command "python -m pytest -k api -s"
+
+__Optional steps__ for more details on setting up API and running tests refer to below links:
+* [API Tests Quick Start Guide](https://github.com/qxf2/qxf2-page-object-model/wiki/API-Tests--Quick-Start-Guide)
 * [Easily Maintainable API Test Automation Framework](https://qxf2.com/blog/easily-maintainable-api-test-automation-framework/)
 
 ----
