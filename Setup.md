@@ -6,6 +6,7 @@ The setup has four parts:
 2. [Setup for GUI/Selenium automation](#2-setup-for-guiselenium-automation)
 3. [Setup for Mobile/Appium automation](#3-setup-for-mobileappium-automation)
 4. [Setup for API automation](#4-setup-for-api-automation)
+5. [Setup for Windows automation](#5-setup-for-windows-automation)
 
 ## **1. Prerequisites**
 
@@ -88,5 +89,47 @@ e. Run test_api_example now using command "python -m pytest -k api -s"
 __Optional steps__ for more details on setting up API and running tests refer to below links:
 * [API Tests Quick Start Guide](https://github.com/qxf2/qxf2-page-object-model/wiki/API-Tests--Quick-Start-Guide)
 * [Easily Maintainable API Test Automation Framework](https://qxf2.com/blog/easily-maintainable-api-test-automation-framework/)
+
+
+## **5. Setup for Windows automation**
+To automate Windows desktop applications, you need to install the **Appium Server** and **Windows Application Driver (WinAppDriver)** on the machine where your application runs.
+
+a) Install Windows Application Driver (WinAppDriver)
+
+Download and install WinAppDriver from the following link:
+
+https://github.com/microsoft/WinAppDriver/releases
+
+Make sure you choose the latest stable release (avoid pre-release versions).
+
+b) Install Node.js and npm  
+(Required to install Appium)
+Download and install Node.js (which includes npm):
+
+https://nodejs.org/en
+
+During installation, ensure that the npm package option is enabled.
+
+c) Install Appium Server
+
+Follow the official Appium installation guide:
+
+https://appium.io/docs/en/3.0/quickstart/install/
+
+d) Install Appium Windows Driver
+
+After Appium Server is installed, run the following command to install the Windows driver:
+
+```bash
+appium driver install windows
+```
+e) Verify Installation
+
+Run the following command to verify that the Windows driver is installed:
+
+```bash
+appium driver list
+```
+You should see windows listed in the output.
 
 ----
