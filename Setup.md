@@ -132,4 +132,11 @@ appium driver list
 ```
 You should see windows listed in the output.
 
+If your setup is correct, you should be able to run a Windows desktop automation test after starting Appium Server:
+
+```bash
+pytest -s -v --appium_server_address http://0.0.0.0:5001
+```
+
+
 ----
