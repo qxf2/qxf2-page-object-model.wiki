@@ -137,6 +137,19 @@ If your setup is correct, you should be able to run a Windows desktop automation
 ```bash
 pytest -s -v --appium_server_address http://0.0.0.0:5001
 ```
+f) Enable Windows Developer Mode
+
+Before running the Windows desktop automation tests, ensure that Developer Mode is enabled on your Windows machine.
+
+Steps:
+
+1. Open Settings
+2. Go to Privacy & Security
+3. Select For developers
+4. Under Use developer features, turn Developer Mode ON
+5. Confirm when prompted
+
+This setting is enabled specifically to allow WinAppDriver to interact with and automate Windows applications.
 
 
 ----
