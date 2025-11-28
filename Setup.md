@@ -132,11 +132,6 @@ appium driver list
 ```
 You should see windows listed in the output.
 
-If your setup is correct, you should be able to run a Windows desktop automation test after starting Appium Server:
-
-```bash
-pytest -s -v --appium_server_address http://0.0.0.0:5001
-```
 f) Enable Windows Developer Mode
 
 Before running the Windows desktop automation tests, ensure that Developer Mode is enabled on your Windows machine.
@@ -151,5 +146,21 @@ Steps:
 
 This setting is enabled specifically to allow WinAppDriver to interact with and automate Windows applications.
 
+g) Start Appium Server and Run the Test:   
+Open a new terminal and start the Appium server using:
+```bash
+appium
+```
+Once started, you should see logs indicating that Appium is running and listening at:
+```bash
+http://0.0.0.0:5001
+```
+If your setup is correct, you can now execute a Windows desktop automation test by running below command on another new terminal:
 
+```bash
+pytest tests/test_notepad_app.py -s -v \
+  --win_app_full_path "C:\Windows\System32\notepad.exe" \
+  --appium_server_address http://0.0.0.0:5001
+
+```
 ----
